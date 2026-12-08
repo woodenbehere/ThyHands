@@ -1,0 +1,1264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f2c63">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Into Thy Hands">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style>*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>Into Thy Hands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&display=swap">
+<style>
+/* Layout: one centered column on a phone (two columns on a wide or unfolded screen).
+   The night scene sits at the top of the today card; prayers open in a sheet.
+   Colors: evening indigo, vesper plum, moonlight and gold. */
+:root{
+  --bg:#f4f1ec;            /* warm parchment */
+  --paper:#fffdf9;
+  --ink:#1f2130;
+  --muted:#646779;
+  --line:#e1dbd2;
+  --deep:#2f2c63;          /* evening indigo */
+  --deep-soft:#e6e5f3;
+  --dawn:#8e4569;          /* vesper plum, deep enough for text */
+  --dawn-deep:#6d3250;
+  --dawn-light:#d79bb8;
+  --dawn-soft:#f3e1ea;
+  --glow:rgba(235,222,180,.5);
+  --bud:#ebe7df;
+  --bud-edge:#aca697;
+  --gold:#c9a24a; --gold-text:#94701c;
+  --gold-ink:#6f5418;
+  --gold-soft:#f4e9cb;
+  --shadow:0 1px 2px rgba(31,33,48,.06),0 8px 24px rgba(31,33,48,.07);
+  --note:#f6eef3; --note-ink:#5e2f48;
+  --sky1:#151a3d; --sky2:#3d3266; --sky3:#b8707a; --hill:#11142a; --hill2:#222546; --moon:#f6efd6;
+  --f-display:"Cormorant Garamond","EB Garamond",Garamond,Georgia,serif;
+  --f-body:"EB Garamond",Garamond,Georgia,"Times New Roman",serif;
+  --f-ui:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d0f1e; --paper:#171a2f; --ink:#e9e9f3; --muted:#a0a3b9; --line:#2a2d48;
+  --deep:#b4b0ec; --deep-soft:#24264a; --dawn:#e59bbf; --dawn-deep:#c47a9e; --dawn-light:#f0bcd4; --dawn-soft:#41243a;
+  --glow:rgba(240,228,190,.5); --bud:#23253c; --bud-edge:#5c5f7c;
+  --gold:#d7b462; --gold-text:#d7b462; --gold-ink:#2b2008; --gold-soft:#3a3018; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
+  --note:#2c1f2a; --note-ink:#ecc8da; --sky1:#080a1c; --sky2:#221d44; --sky3:#6a4058; --hill:#04050d; --hill2:#0e1024; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d0f1e; --paper:#171a2f; --ink:#e9e9f3; --muted:#a0a3b9; --line:#2a2d48;
+  --deep:#b4b0ec; --deep-soft:#24264a; --dawn:#e59bbf; --dawn-deep:#c47a9e; --dawn-light:#f0bcd4; --dawn-soft:#41243a;
+  --glow:rgba(240,228,190,.5); --bud:#23253c; --bud-edge:#5c5f7c;
+  --gold:#d7b462; --gold-text:#d7b462; --gold-ink:#2b2008; --gold-soft:#3a3018; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
+  --note:#2c1f2a; --note-ink:#ecc8da; --sky1:#080a1c; --sky2:#221d44; --sky3:#6a4058; --hill:#04050d; --hill2:#0e1024; color-scheme:dark}
+@media (min-width:640px){
+  .wrap{max-width:1040px;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+  .main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--deep);outline-offset:3px;border-radius:6px}
+
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.eyebrow{font-family:var(--f-ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dawn);font-weight:500}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(30px,8vw,42px);line-height:1.05;margin:4px 0 0;text-wrap:balance;color:var(--deep)}
+.theme-btn{flex:none;min-width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--paper);font-family:var(--f-ui);font-size:13px;padding:0 14px;color:var(--muted)}
+.install-btn{display:inline-flex;align-items:center;gap:6px;color:var(--paper);background:var(--deep);border-color:var(--deep);font-weight:500;padding:0 14px}
+.lock-btn{padding:0;width:44px;display:grid;place-items:center;color:var(--deep)}
+.head-btns{display:flex;gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+
+
+.card{background:var(--paper);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.card h2{font-family:var(--f-display);font-weight:600;font-size:25px;margin:0;line-height:1.15}
+.label{font-family:var(--f-ui);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.intent-text{font-family:var(--f-display);font-size:22px;line-height:1.3;font-style:italic;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.intent-text.empty{color:var(--muted)}
+.intent-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.meta{font-family:var(--f-ui);font-size:13px;color:var(--muted)}
+textarea{width:100%;box-sizing:border-box;min-height:96px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;padding:10px 12px}
+.link-btn{background:none;border:none;color:var(--deep);font-family:var(--f-ui);font-size:14px;font-weight:500;padding:8px 2px;min-height:40px}
+.link-row{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center}
+
+/* today card */
+.today-set{font-family:var(--f-display);font-weight:600;font-size:30px;line-height:1.1;margin:0;color:var(--deep)}
+.today-why{font-style:italic;color:var(--muted);margin:0;font-size:16px}
+.count-text{font-family:var(--f-ui);font-size:15px;font-weight:500}
+
+.note{background:var(--note);color:var(--note-ink);border-radius:12px;padding:12px 14px;font-size:16px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{min-height:54px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font-family:var(--f-ui);font-size:15px;font-weight:500;padding:10px 14px;line-height:1.25}
+.btn.primary{background:var(--deep);border-color:var(--deep);color:var(--paper)}
+.btn.rose{background:var(--dawn);border-color:var(--dawn);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.sync{font-family:var(--f-ui);font-size:12px;color:var(--muted);text-align:center}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:12px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:82px}
+.stat b{font-variant-numeric:lining-nums;font-family:var(--f-display);font-weight:700;font-size:30px;line-height:1;color:var(--deep)}
+.stat span{font-family:var(--f-ui);font-size:12px;color:var(--muted);margin-top:4px;line-height:1.25}
+.stat.hl b{color:var(--dawn)}
+
+/* calendar */
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cal-head h2{text-align:center;flex:1}
+.cal-nav{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);font-family:var(--f-ui);font-size:20px;line-height:1;color:var(--deep)}
+.cal-nav:disabled{opacity:.3;cursor:default}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-wd{font-family:var(--f-ui);font-size:11.5px;color:var(--muted);text-align:center;padding:2px 0;letter-spacing:.04em}
+.cal-d{position:relative;aspect-ratio:1;min-height:38px;border:none;border-radius:50%;background:none;font-family:var(--f-ui);font-size:14px;font-weight:500;color:var(--ink);display:grid;place-items:center;padding:0;-webkit-tap-highlight-color:transparent}
+.cal-d.p1{background:var(--dawn-soft);color:var(--dawn-deep)}
+.cal-d.p2{background:var(--dawn);color:#fff}
+.cal-d.today{box-shadow:inset 0 0 0 2px var(--deep)}
+.cal-d.future{color:var(--muted);opacity:.45;cursor:default}
+.cal-d .st{position:absolute;top:-2px;right:-1px;width:13px;height:13px}
+.cal-legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-family:var(--f-ui);font-size:12px;color:var(--muted)}
+.cal-legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+:root[data-theme="dark"] .cal-d.p1{color:var(--dawn-light)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cal-d.p1{color:var(--dawn-light)}}
+
+/* achievements */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px 8px}
+.badge{border:none;background:none;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;-webkit-tap-highlight-color:transparent}
+.badge svg{width:68px;height:68px;overflow:visible}
+.badge .b-name{font-family:var(--f-display);font-weight:600;font-size:16px;line-height:1.15}
+.badge .b-sub{font-family:var(--f-ui);font-size:11.5px;color:var(--muted);line-height:1.3}
+.badge.locked .b-name{color:var(--muted)}
+.medal .m-bg{fill:var(--gold)}
+.medal .m-ring{fill:none;stroke:var(--gold-ink);stroke-opacity:.5;stroke-width:1.2}
+.medal .m-ink{fill:#6f5418}
+.medal .m-inks{fill:none;stroke:#6f5418;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.medal .m-txt{fill:#6f5418;font-family:var(--f-display);font-weight:700;text-anchor:middle}
+.medal .m-rose{fill:#b8324f;stroke:#86203a;stroke-width:.8}
+.medal .m-rosei{fill:#e57f93;stroke:#86203a;stroke-width:.6}
+.medal .m-leaf{fill:#5f7f5e}
+.medal.locked .m-bg{fill:var(--bud)}
+.medal.locked .m-ring{stroke:var(--bud-edge);stroke-opacity:1}
+.medal.locked .m-ink,.medal.locked .m-txt,.medal.locked .m-leaf{fill:var(--bud-edge)}
+.medal.locked .m-inks{stroke:var(--bud-edge)}
+.medal.locked .m-rose,.medal.locked .m-rosei{fill:var(--bud);stroke:var(--bud-edge)}
+.medal .m-lock{fill:var(--muted)}
+.medal .m-lock-s{fill:none;stroke:var(--muted);stroke-width:2.4}
+.badge-big svg{width:132px;height:132px;overflow:visible;display:block;margin:6px auto 4px;animation:medalin .8s cubic-bezier(.2,.9,.25,1.3)}
+@keyframes medalin{0%{transform:scale(.3) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+
+.hist-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.hist-item{display:flex;gap:12px;align-items:center;padding:14px 2px;border-top:1px solid var(--line)}
+.hist-item:last-child{border-bottom:1px solid var(--line)}
+.hist-body{flex:1;min-width:0}
+.hist-intent{font-family:var(--f-display);font-size:19px;font-style:italic;line-height:1.25;overflow-wrap:anywhere;margin:0}
+.bar{height:6px;border-radius:3px;background:var(--bud);overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:var(--dawn);border-radius:3px}
+.chip{display:inline-block;font-family:var(--f-ui);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--deep-soft);color:var(--deep);margin-right:6px}
+.chip.done{background:var(--dawn);color:#fff}
+.empty-hist{color:var(--muted);font-style:italic;font-size:16px}
+
+/* overlays */
+.overlay{position:fixed;inset:0;background:rgba(10,15,25,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--paper);color:var(--ink);width:100%;max-width:720px;max-height:92%;overflow:auto;border-radius:20px 20px 0 0;box-sizing:border-box;padding:18px max(18px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));box-shadow:0 -10px 40px rgba(0,0,0,.2);overscroll-behavior:contain}
+.sheet h3{font-family:var(--f-display);font-weight:600;font-size:26px;margin:0;line-height:1.15}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-18px;background:var(--paper);padding:6px 0 10px;z-index:1}
+.close{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);font-size:22px;line-height:1;flex:none}
+.pray-intent{background:var(--deep-soft);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.pray-intent p{margin:4px 0 0;font-family:var(--f-display);font-style:italic;font-size:19px;line-height:1.3;white-space:pre-wrap;overflow-wrap:anywhere}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;cursor:pointer;font-family:var(--f-display);font-size:21px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary .n{flex:none;width:28px;height:28px;border-radius:14px;border:1px solid var(--gold);color:var(--gold-ink);background:var(--gold);font-family:var(--f-ui);font-size:13px;display:grid;place-items:center}
+summary::after{content:"+";margin-left:auto;font-family:var(--f-ui);font-size:22px;color:var(--muted)}
+details[open] > summary::after{content:"–"}
+.prayer{font-size:18.5px;line-height:1.7;max-width:62ch;padding:0 2px 18px}
+.prayer p{margin:0 0 .8em}
+.prayer .rub{font-family:var(--f-ui);font-size:13px;color:var(--muted);letter-spacing:.02em;line-height:1.55}
+.prayer ol{padding-left:22px;margin:0 0 .8em}
+.prayer h4{font-family:var(--f-ui);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--deep);margin:14px 0 4px;font-weight:600}
+.dialog{border-radius:20px;margin:0 auto}
+.dialog .row{display:flex;gap:10px;margin-top:14px}
+.dialog .row .btn{flex:1}
+.popup-day{font-family:var(--f-display);font-size:25px;font-weight:600;line-height:1.2}
+.check{display:flex;align-items:center;gap:10px;min-height:48px;font-family:var(--f-ui);font-size:15px}
+.check input{width:22px;height:22px;accent-color:var(--deep)}
+.r-list{list-style:none;margin:10px 0 0;padding:0}
+.r-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 0}
+.r-list li:last-child{border-bottom:1px solid var(--line)}
+.r-list .r-main{font-family:var(--f-body);font-size:17px;line-height:1.3}
+.r-list .r-sub{font-family:var(--f-ui);font-size:12.5px;color:var(--muted)}
+.done-box{margin:8px 0 14px;background:var(--gold-soft);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.done-box p{margin:0;font-family:var(--f-display);font-weight:600;font-size:21px;color:var(--gold-ink)}
+:root[data-theme="dark"] .done-box p{color:var(--gold)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .done-box p{color:var(--gold)}}
+.done-box .btn{min-height:46px}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);font-family:var(--f-ui);font-size:14px;padding:10px 16px;border-radius:99px;z-index:150;max-width:calc(100% - 32px);text-align:center}
+.head-left{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;min-width:0}
+.head-right{display:flex;align-items:center;gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.bible-btn{display:inline-flex;align-items:center;gap:2px;min-height:40px;border:1px solid var(--line);border-radius:99px;padding:3px;background:var(--bg)}
+.bible-btn button{border:none;background:none;font-family:var(--f-ui);font-size:13px;font-weight:600;letter-spacing:.02em;padding:4px 9px;min-width:40px;min-height:34px;border-radius:99px;color:var(--muted);transition:background .2s,color .2s}
+.bible-btn button[aria-pressed="true"]{background:var(--deep);color:var(--paper)}
+@media (max-width:560px){.sheet-head{flex-wrap:wrap;row-gap:8px}.sheet-head .head-left{flex:1 1 100%;padding-right:52px}.sheet-head .head-right{flex:1 1 100%;justify-content:flex-start;gap:6px}.sheet-head .head-right .close{position:absolute;top:6px;right:0}}
+@media (max-width:380px){.head-right .bible-btn button{padding:4px 8px;min-width:36px}.head-right .fs-ctl button{width:34px}}
+@media (max-width:560px){#prayTitle{font-size:24px;white-space:nowrap}.sheet-head .head-left{flex-wrap:nowrap;gap:8px}}
+@media (max-width:400px){#prayTitle{font-size:21px}.sheet-head .lang-btn span{padding:6px 9px}}
+@media (max-width:350px){#prayTitle{font-size:19px}.sheet-head .head-left{padding-right:48px}.sheet-head .lang-btn span{padding:6px 7px;letter-spacing:.02em}}
+.fs-ctl{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;background:var(--bg);padding:3px;gap:2px}
+.fs-ctl button{width:38px;height:36px;border:none;border-radius:99px;background:none;color:var(--ink);font-family:var(--f-display);font-weight:600;line-height:1;display:grid;place-items:center}
+.fs-ctl button:active{background:var(--deep-soft)}
+.fs-ctl button:disabled{opacity:.35;cursor:default}
+.fs-a{font-size:16px}.fs-A{font-size:24px}
+/* prayer text size, set by the a / A buttons */
+#prayBody{--ps:1}
+#prayBody .prayer{font-size:calc(18.5px*var(--ps))}
+#prayBody .prayer .rub{font-size:calc(13px*var(--ps))}
+#prayBody .prayer h4{font-size:calc(12px*var(--ps))}
+#prayBody > details > summary{font-size:calc(21px*var(--ps))}
+#prayBody details.myst > summary{font-size:calc(18.5px*var(--ps))}
+#prayBody .verses{font-size:calc(17px*var(--ps))}
+#prayBody .pray-intent p{font-size:calc(19px*var(--ps))}
+/* PIN lock */
+body.locked .wrap,body.locked .overlay{filter:blur(18px);pointer-events:none;user-select:none}
+.lock{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(120,135,160,.35);background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lock-card{background:var(--paper);border-radius:24px;box-shadow:0 20px 60px rgba(10,15,25,.28);width:100%;max-width:340px;padding:26px 22px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.lock-medal{width:56px;height:56px;display:block}
+.lock-card h2{font-family:var(--f-display);font-weight:600;font-size:26px;margin:8px 0 0}
+.noscript-note{font-family:var(--f-ui);font-size:14px;line-height:1.45;color:var(--dawn);background:var(--note);border-radius:10px;padding:10px 12px;margin:6px 0 0}
+.lock-msg{font-family:var(--f-ui);font-size:14px;color:var(--muted);min-height:20px;margin:0}
+.lock-msg.err{color:var(--dawn)}
+.dots{display:flex;gap:16px;margin:14px 0 18px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--deep);box-sizing:border-box;transition:background .15s}
+.dots i.on{background:var(--deep)}
+.dots.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.keypad{display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center}
+.keypad button{width:72px;height:72px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-family:var(--f-ui);font-size:26px;font-weight:500}
+.keypad button:active{background:var(--deep-soft)}
+.keypad .ghost{border:none;background:none;font-size:15px;color:var(--muted)}
+.lock-foot{display:flex;gap:16px;justify-content:center;margin-top:8px;min-height:40px}
+@media (max-height:600px){.keypad{grid-template-columns:repeat(3,60px);gap:8px}.keypad button{width:60px;height:60px;font-size:22px}.lock-card{padding:16px}}
+.site-foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 5px;text-align:center;font-family:var(--f-ui);font-size:12px;letter-spacing:0;color:var(--muted);padding-top:12px;border-top:1px solid var(--line)}
+.install-steps{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:12px;counter-reset:st}
+.install-steps li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.5;counter-increment:st}
+.install-steps li::before{content:counter(st);flex:none;width:28px;height:28px;border-radius:14px;background:var(--gold);color:var(--gold-ink);font-family:var(--f-ui);font-size:13px;font-weight:600;display:grid;place-items:center;margin-top:1px}
+.install-steps svg{vertical-align:-3px;color:var(--deep)}
+.j-head{font-family:var(--f-ui);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:14px 0 2px}
+.j-list{list-style:none;margin:0;padding:0}
+.j-item{border-top:1px solid var(--line);padding:12px 0;display:flex;flex-direction:column;gap:4px}
+.j-text{font-family:var(--f-display);font-size:19px;font-style:italic;line-height:1.3;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.j-item.done .j-text{color:var(--muted)}
+.j-actions{display:flex;flex-wrap:wrap;gap:0 16px}
+.j-actions .link-btn{min-height:36px;padding:4px 0}
+.j-empty{color:var(--muted);font-style:italic;font-size:16px;margin:6px 0}
+.pick-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pick-chips button{border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:8px 12px;font-family:var(--f-body);font-style:italic;font-size:16px;line-height:1.3;max-width:100%;text-align:left;overflow-wrap:anywhere;color:var(--ink)}
+.pick-chips button.sel{border-color:var(--deep);background:var(--deep-soft)}
+@media (max-width:430px){.install-btn span{display:none}.install-btn{padding:0;width:44px;justify-content:center}}
+@media (max-width:360px){.head-btns{gap:6px}.head-btns .theme-btn{min-width:40px;height:40px}.head-btns .lock-btn{width:40px}.stats{gap:6px}.stat b{font-size:26px}}
+.refl-star{fill:var(--gold);stroke:var(--gold-ink);stroke-width:1;stroke-linejoin:round}
+.refl-preview{margin-top:12px;background:var(--bg);border-radius:12px;padding:10px 14px;max-height:180px;overflow:auto}
+.refl-preview .label{display:inline-flex;align-items:center;gap:6px}
+.refl-preview p{margin:4px 0 0;font-family:var(--f-display);font-style:italic;font-size:18px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea.notepad{min-height:224px;line-height:32px;padding:4px 12px;margin-top:6px;background-color:var(--paper);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--line) 31px,var(--line) 32px);background-position:0 4px;background-attachment:local}
+/* prayers written in lines (St. Joseph): centered, each line kept whole where it fits and wrapped evenly where it doesn’t */
+.prayer p.lines{text-align:center}
+.prayer p.lines span{display:block;text-wrap:balance}
+.intent-insert{color:var(--deep);font-style:italic}
+.site-foot a{color:var(--deep);text-decoration:none;font-weight:500}
+.site-foot a:hover{text-decoration:underline}
+.site-foot .mail-link{display:inline-grid;place-items:center;min-width:24px;min-height:32px}
+/* gold for finished parts of the prayers */
+#prayBody > details.sec-done > summary{color:var(--gold-text)}
+#prayBody > details.sec-done > summary .n{background:var(--gold);box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--gold)}
+#prayBody > details.sec-done > .prayer,#prayBody > details.sec-done > .prayer :is(p,li,h4,strong,em,span,summary,ol){color:var(--gold-text)!important;transition:color .4s}
+
+
+/* ---------- Into Thy Hands ---------- */
+.night-box{position:relative;margin:-4px -6px 0;border-radius:14px;overflow:hidden}
+.night{display:block;width:100%;height:auto;max-height:40vh}
+.night .moon{transition:transform 1.6s cubic-bezier(.2,.8,.25,1)}
+.night .dark{transition:opacity 1.4s}
+.night .stars circle{transition:opacity 1.4s}
+.night.risen .stars circle:nth-child(3n){animation:twinkle 4s ease-in-out infinite}
+.night.risen .stars circle:nth-child(3n+1){animation:twinkle 5.5s ease-in-out infinite 1s}
+@keyframes twinkle{0%,100%{opacity:.95}50%{opacity:.35}}
+.night-cap{text-align:center;font-family:var(--f-ui);font-size:13px;color:var(--muted);margin:-2px 0 0;min-height:20px}
+.today-set{font-family:var(--f-display);font-weight:600;font-size:30px;line-height:1.1;margin:0;color:var(--deep)}
+.today-status{display:flex;align-items:center;gap:8px;font-family:var(--f-ui);font-size:15px;font-weight:500;min-height:30px}
+.today-status svg{width:22px;height:22px;flex:none}
+.today-status.done{color:var(--gold-text)}
+.medal text,.cal-d,.badge-big text,.stat b{font-variant-numeric:lining-nums}
+@media (max-width:380px){header{flex-wrap:wrap}header h1{white-space:nowrap;font-size:30px}}
+/* calendar */
+.cal-d.p1{background:var(--deep);color:var(--paper)}
+.cal-d.today{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--dawn)}
+:root[data-theme="dark"] .cal-d.p1{color:#171a2f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cal-d.p1{color:#171a2f}}
+.chip{background:var(--deep-soft);color:var(--deep)}
+.chip.done{background:var(--gold);color:var(--gold-ink)}
+/* resolution and look back */
+.resol-text{font-family:var(--f-display);font-size:22px;line-height:1.3;font-style:italic;margin:0;overflow-wrap:anywhere}
+.resol-text.empty{color:var(--muted)}
+.last-resol{background:var(--deep-soft);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:6px}
+.last-resol p{margin:0;font-family:var(--f-display);font-style:italic;font-size:19px;line-height:1.3;overflow-wrap:anywhere}
+.kept-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kept-row button{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:6px 14px;min-height:38px;font-family:var(--f-ui);font-size:14px;font-weight:500;color:var(--ink)}
+.kept-row button[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:var(--paper)}
+.kept-row button.no[aria-pressed="true"]{background:var(--dawn);border-color:var(--dawn);color:#fff}
+.ex-sum{display:flex;flex-direction:column;gap:8px}
+.ex-sum h4{font-family:var(--f-ui);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0}
+.ex-sum p,.ex-sum li{font-family:var(--f-display);font-style:italic;font-size:19px;line-height:1.3;margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.ex-sum ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.ex-sum li::before{content:"✦";font-style:normal;color:var(--gold);margin-right:8px;font-size:13px}
+.ex-empty{color:var(--muted);font-style:italic;font-size:17px;margin:0}
+.thanks-in{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px}
+.thanks-in label{display:flex;align-items:center;gap:8px}
+.thanks-in label span{flex:none;color:var(--gold);font-size:14px}
+input.line-in{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;padding:10px 12px;min-height:46px}
+#prayBody input.line-in{font-size:calc(17px*var(--ps))}
+#prayBody textarea{font-size:calc(17px*var(--ps));min-height:90px;margin:4px 0 10px}
+.ex-q{font-family:var(--f-ui);font-size:13px;font-weight:500;color:var(--deep);margin:8px 0 2px;display:block}
+#prayBody .ex-q{font-size:calc(13.5px*var(--ps))}
+.saved-hint{font-family:var(--f-ui);font-size:12px;color:var(--muted);min-height:16px;margin:0}
+.night-list li{display:flex;gap:10px;align-items:baseline;border-top:1px solid var(--line);padding:10px 2px}
+.night-list li:last-child{border-bottom:1px solid var(--line)}
+.night-list .rd{flex:none;font-family:var(--f-ui);font-size:12.5px;color:var(--muted);width:62px}
+.night-list .rt{font-family:var(--f-display);font-style:italic;font-size:18px;line-height:1.3;overflow-wrap:anywhere;flex:1;min-width:0}
+.night-list .rt small{display:block;font-family:var(--f-ui);font-style:normal;font-size:12.5px;color:var(--muted);margin-top:2px}
+.night-list .rk{margin-left:auto;flex:none;width:18px;height:18px}
+/* prayers */
+.prayer .ln{margin:0 0 .8em}
+.prayer .vr{margin:0 0 .3em}
+.prayer .vr b{font-family:var(--f-ui);font-size:.75em;color:var(--dawn);margin-right:6px}
+.ref-line{font-family:var(--f-ui);font-size:calc(13px*var(--ps,1));color:var(--muted);margin:0 0 6px!important}
+.prayer .verse{font-style:italic}
+.sum-sub{display:block;font-family:var(--f-ui);font-size:12.5px;font-weight:400;color:var(--muted);letter-spacing:.02em}
+summary .st-t{min-width:0}
+.day-info{background:var(--deep-soft);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-family:var(--f-ui);font-size:14px;line-height:1.45}
+.day-info b{font-family:var(--f-display);font-size:21px;font-weight:600;display:block;color:var(--deep)}
+#prayBody .verse{font-size:calc(18.5px*var(--ps))}
+#prayBody .pick-chips button{font-size:calc(16px*var(--ps))}
+/* medals */
+.medal .m-deep{fill:#2f2c63;stroke:#1c1a40;stroke-width:.6}
+.medal .m-moon{fill:#fbf3d9;stroke:#8a7a5a;stroke-width:.7}
+.medal .m-sun{fill:#f3c15a;stroke:#b8862a;stroke-width:.7}
+.medal .m-dawn{fill:#b5648b;stroke:#6d3250;stroke-width:.6}
+.medal .m-white{fill:#fbf6ea;stroke:#8a7a5a;stroke-width:.6}
+.medal .m-flame{fill:#fff4c9;stroke:#e08a1e;stroke-width:.8}
+.medal .m-leaf{fill:#5f7f5e}
+.medal .m-star{fill:#fff4c9;stroke:#6f5418;stroke-width:.7;stroke-linejoin:round}
+.medal.locked .m-deep,.medal.locked .m-moon,.medal.locked .m-sun,.medal.locked .m-dawn,.medal.locked .m-white,.medal.locked .m-flame,.medal.locked .m-star{fill:var(--bud);stroke:var(--bud-edge)}
+.medal.locked .m-leaf{fill:var(--bud-edge)}
+/* celebration: soft falling starlight */
+.spark{position:fixed;top:-20px;width:9px;height:9px;border-radius:50%;background:#fbf0c8;box-shadow:0 0 10px 3px rgba(250,235,180,.55);z-index:140;pointer-events:none;animation:fall linear forwards}
+.spark.v{background:#b4b0ec;box-shadow:0 0 10px 3px rgba(160,150,230,.45)}
+.spark.r{background:#e5a3c3;box-shadow:0 0 10px 3px rgba(220,140,180,.45)}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot));opacity:.2}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Night Prayer and a Look Back on My Day</div>
+      <h1>Into Thy Hands</h1>
+    </div>
+    <div class="head-btns">
+      <button class="theme-btn install-btn" id="installBtn" hidden aria-label="Install this app on your home screen">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg><span>Install</span>
+      </button>
+      <button class="theme-btn lock-btn" id="lockNowBtn" aria-label="Lock the page" title="Lock">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="11" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <button class="theme-btn" id="themeBtn" aria-label="Change light or dark mode">Auto</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <div class="col">
+      <section class="card" id="todayCard" aria-live="polite"></section>
+      <section class="card" id="examCard"></section>
+      <section class="card" id="resolCard"></section>
+      <div class="note" id="dailyNote" hidden></div>
+      <section class="card" id="statsCard">
+        <h2>Your Nights</h2>
+        <div class="stats" id="stats"></div>
+      </section>
+    </div>
+    <div class="col">
+      <section class="card" id="calCard"></section>
+      <section class="card" id="pastCard">
+        <h2>Recent Nights</h2>
+        <ul class="r-list night-list" id="pastList" style="margin:0"></ul>
+      </section>
+      <section class="card" id="badgeCard">
+        <div class="intent-row"><h2>Achievements</h2><span class="meta" id="badgeCount"></span></div>
+        <div class="badges" id="badges"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="sync">Your history is saved on this phone.
+    <div style="display:flex;flex-wrap:wrap;column-gap:16px;justify-content:center;margin-top:4px">
+      <button class="link-btn" id="exportBtn">Save a backup</button>
+      <button class="link-btn" id="importBtn">Restore a backup</button>
+      <button class="link-btn" id="changePinBtn">Change PIN</button>
+      <button class="link-btn" id="clearHistBtn" style="color:var(--dawn)">Clear history</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div></div>
+
+  <footer class="site-foot">
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v1</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Into%20Thy%20Hands" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+  </footer>
+</div>
+
+<div class="lock" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-card">
+    <svg class="lock-medal" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2f2c63"/><circle cx="45" cy="20" r="9" fill="#f6efd6"/><circle cx="49" cy="17" r="8" fill="#2f2c63"/><circle cx="14" cy="14" r="1.3" fill="#fff"/><circle cx="24" cy="25" r="1" fill="#fff"/><circle cx="54" cy="34" r="1" fill="#fff"/><path d="M0,48 Q32,36 64,48 V64 H0Z" fill="#11142a"/><rect x="29.6" y="18" width="4.8" height="27" rx="1" fill="#11142a"/><rect x="23" y="24.5" width="18" height="4.6" rx="1" fill="#11142a"/></svg>
+    <h2 id="lockTitle">Enter your PIN</h2>
+    <p class="noscript-note" id="noJsNote">This preview can’t run the app. On an iPhone, open it from a web address in Safari instead of from Files, Messages or Mail.</p>
+    <p class="lock-msg" id="lockMsg" aria-live="polite"></p>
+    <div class="dots" id="pinDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="keypad" id="keypad">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button class="ghost" id="lockCancel" style="visibility:hidden">Cancel</button><button data-k="0">0</button><button class="ghost" data-k="del" aria-label="Delete last digit">⌫</button>
+    </div>
+    <div class="lock-foot" id="lockFoot"><button class="link-btn" id="forgotBtn" hidden>Forgot PIN?</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="prayOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="prayTitle">
+    <div class="sheet-head"><div class="head-left"><h3 id="prayTitle">Night Prayers</h3></div><div class="head-right"><div class="bible-btn" id="bibleBtn" role="group" aria-label="Bible for the Scripture reading"><button data-b="dr" aria-pressed="true" aria-label="Douay-Rheims">DR</button><button data-b="web" aria-pressed="false" aria-label="World English Bible">WEB</button></div><div class="fs-ctl" role="group" aria-label="Text size"><button id="fsDown" aria-label="Smaller prayer text"><span class="fs-a">a</span></button><button id="fsUp" aria-label="Larger prayer text"><span class="fs-A">A</span></button></div><button class="close" id="prayClose" aria-label="Close prayers">×</button></div></div>
+    <div id="prayBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="markOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="markTitle">
+    <h3 id="markTitle">Mark tonight prayed</h3>
+    <p class="meta" id="markMeta" style="margin:6px 0 12px"></p>
+    <div class="row"><button class="btn" id="markCancel">Cancel</button><button class="btn gold" id="markGo">Mark prayed</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="confirmOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h3 id="confirmTitle">Are you sure?</h3>
+    <p id="confirmText" style="margin:8px 0 0"></p>
+    <div class="row"><button class="btn" id="confirmNo">Keep it</button><button class="btn rose" id="confirmYes">Unmark</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="calDayOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="calDayTitle">
+    <div class="sheet-head" style="top:0;padding-top:0"><div class="popup-day" id="calDayTitle">Tonight</div><button class="close" id="calDayClose" aria-label="Close">×</button></div>
+    <p class="meta" id="calDayMeta" style="margin:0"></p>
+    <div class="refl-preview" id="calDayEx" hidden><div class="ex-sum" id="calDayExBody"></div></div>
+    <div class="row"><button class="btn gold" id="calDayExBtn">Look back on this day</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn" id="calDayPray">Open this night’s prayers</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn" id="calDayAdd">I prayed this night</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="installOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <h3 id="installTitle">Add to your home screen</h3>
+    <p class="meta" style="margin:6px 0 14px">Into Thy Hands works like an app once it’s on your home screen, even without a signal.</p>
+    <ol class="install-steps" id="installSteps"></ol>
+    <div class="row"><button class="btn primary" id="installDone">Got it</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="exOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="exTitle">
+    <h3 id="exTitle">Look back on today</h3>
+    <p class="meta" id="exMeta" style="margin:4px 0 8px"></p>
+    <div id="exForm"></div>
+    <div class="row"><button class="btn" id="exCancel">Cancel</button><button class="btn primary" id="exSave">Save</button></div>
+    <div style="text-align:center;margin-top:6px"><button class="link-btn" id="exDelete" style="color:var(--dawn)" hidden>Delete this look back</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="badgeOverlay" hidden style="align-items:center;z-index:130">
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="badgeTitle" style="text-align:center;max-width:380px;border-radius:24px;margin:16px">
+    <div class="label" id="badgeEyebrow" style="color:var(--dawn)">Achievement</div>
+    <div class="badge-big" id="badgeBig"></div>
+    <h3 id="badgeTitle">First Night</h3>
+    <p class="meta" id="badgeText" style="margin:6px 0 0;font-size:14px"></p>
+    <div class="row"><button class="btn primary" id="badgeOk">Thanks be to God</button></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   ✎  EDIT PRAYERS HERE
+   The Sign of the Cross, Act of Contrition, Our Father, Hail Mary,
+   Glory Be, Hail Holy Queen, Guardian Angel prayer, the night prayer of
+   St. Augustine and the Night Prayer (Compline) lines are the traditional texts. Scripture is verbatim from
+   the Douay-Rheims (1899 American Edition) and the World English Bible,
+   both public domain. The Evening Prayer, the Prayer for Light and the
+   Closing Prayer are written for this app: change any line you like.
+   Each prayer is a list of lines: [who, text]
+     "all" = a line you pray      "rub" = small gray note
+     "v"   = versicle (℣)         "r"   = response (℟)
+   ===================================================================== */
+const PRAYERS = {
+  signOfCross: [["rub","Kneel or sit quietly, and make the Sign of the Cross."],["all","In the name of the Father, and of the Son, and of the Holy Spirit. Amen."]],
+  evening: [
+    ["all","Lord God, the day is ending, and I come back to You."],
+    ["all","Thank You for every hour of it: for the good You gave me, and for the hard things You carried me through."],
+    ["all","Quiet my mind and still my heart, so that I can rest in You tonight. Amen."]
+  ],
+  thanksRubric: "Name up to three gifts from today, large or small, and thank God for each one.",
+  light: [
+    ["all","Come, Holy Spirit. Show me this day as You see it."],
+    ["all","Help me to see where You were with me, where I loved well, and where I turned away from You."],
+    ["all","Let me look back honestly and without fear, because Your mercy is greater than anything I did wrong. Amen."]
+  ],
+  reviewRubric: "Walk back through the day from the moment you woke: the people you met, the work you did, the words you said. Notice where God was near, and where you fell short.",
+  contrition: [["all","O my God, I am heartily sorry for having offended Thee, and I detest all my sins because of Thy just punishments, but most of all because they offend Thee, my God, who art all good and deserving of all my love."],["all","I firmly resolve, with the help of Thy grace, to sin no more and to avoid the near occasion of sin. Amen."]],
+  resolveRubric: "Ask God for the grace to do one thing better tomorrow.",
+  ourFather: [["all","Our Father, who art in heaven, hallowed be Thy name; Thy kingdom come; Thy will be done on earth as it is in heaven."],["all","Give us this day our daily bread; and forgive us our trespasses as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen."]],
+  hailMary: [["all","Hail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus."],["all","Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen."]],
+  gloryBe: [["all","Glory be to the Father, and to the Son, and to the Holy Spirit."],["all","As it was in the beginning, is now, and ever shall be, world without end. Amen."]],
+  intoThyHands: [
+    ["v","Into thy hands, O Lord, I commend my spirit."],["r","Into thy hands, O Lord, I commend my spirit."],
+    ["v","Thou hast redeemed us, O Lord, God of truth."],["r","I commend my spirit."],
+    ["v","Glory be to the Father, and to the Son, and to the Holy Spirit."],["r","Into thy hands, O Lord, I commend my spirit."],
+    ["v","Keep us, O Lord, as the apple of thine eye."],["r","Protect us under the shadow of thy wings."],
+    ["all","Save us, O Lord, while waking, and guard us while sleeping; that awake we may watch with Christ, and asleep we may rest in peace."]
+  ],
+  visit: [["all","Visit, we beseech Thee, O Lord, this dwelling, and drive far from it all snares of the enemy. Let Thy holy angels dwell herein to preserve us in peace, and let Thy blessing be upon us always. Through Jesus Christ our Lord. Amen."]],
+  augustine: [["all","Watch Thou, dear Lord, with those who wake, or watch, or weep tonight, and give Thine angels charge over those who sleep."],["all","Tend Thy sick ones, O Lord Christ. Rest Thy weary ones. Bless Thy dying ones. Soothe Thy suffering ones. Pity Thine afflicted ones. Shield Thy joyous ones. And all for Thy love’s sake. Amen."]],
+  angel: [["all","Angel of God, my guardian dear, to whom God’s love commits me here, ever this night be at my side, to light and guard, to rule and guide. Amen."]],
+  hailHolyQueen: [["all","Hail, holy Queen, Mother of mercy, our life, our sweetness and our hope. To thee do we cry, poor banished children of Eve; to thee do we send up our sighs, mourning and weeping in this valley of tears."],["all","Turn then, most gracious advocate, thine eyes of mercy toward us; and after this our exile show unto us the blessed fruit of thy womb, Jesus. O clement, O loving, O sweet Virgin Mary."],["v","Pray for us, O holy Mother of God."],["r","That we may be made worthy of the promises of Christ."]],
+  closing: [
+    ["all","Lord, into Your hands I give this day and all that was in it, what I did well and what I did badly."],
+    ["all","Watch over my wife, my children, and all whom I love while we sleep."],
+    ["all","Give me rest tonight, and wake me tomorrow ready to serve You. Amen."],
+    ["all","May the almighty Lord grant us a quiet night and a perfect end. Amen."],
+    ["rub","Make the Sign of the Cross."],
+    ["all","In the name of the Father, and of the Son, and of the Holy Spirit. Amen."]
+  ]
+};
+/* Suggestions for "Tomorrow I will…" (you can always write your own) */
+const RESOLUTIONS = [
+  "Pray first thing when I wake.",
+  "Be patient with the people closest to me.",
+  "Speak kindly, even when I’m tired.",
+  "Listen fully before I answer.",
+  "Do my work well and offer it to God.",
+  "Thank God at midday.",
+  "Let go of a grudge.",
+  "Put my phone away at dinner."
+];
+/* One passage a night, in turn. Each has the Douay-Rheims and the World English Bible
+   (the Psalms are numbered differently in the two Bibles). */
+const SCRIPTURE=[
+  {theme:"Into thy hands",dr:{ref:"Psalm 30:6",text:"Into thy hands I commend my spirit: thou hast redeemed me, O Lord, the God of truth."},web:{ref:"Psalm 31:5",text:"Into your hand I commend my spirit. You redeem me, Yahweh, God of truth."}},
+  {theme:"Sleep in peace",dr:{ref:"Psalm 4:9-10",text:"In peace in the selfsame I will sleep, and I will rest: For thou, O Lord, singularly hast settled me in hope."},web:{ref:"Psalm 4:8",text:"In peace I will both lay myself down and sleep, for you, Yahweh alone, make me live in safety."}},
+  {theme:"Prayer like incense",dr:{ref:"Psalm 140:2",text:"Let my prayer be directed as incense in thy sight; the lifting up of my hands, as evening sacrifice."},web:{ref:"Psalm 141:2",text:"Let my prayer be set before you like incense; the lifting up of my hands like the evening sacrifice."}},
+  {theme:"Come to me and rest",dr:{ref:"Matthew 11:28-30",text:"Come to me, all you that labour, and are burdened, and I will refresh you. Take up my yoke upon you, and learn of me, because I am meek, and humble of heart: and you shall find rest to your souls. For my yoke is sweet and my burden light."},web:{ref:"Matthew 11:28-30",text:"“Come to me, all you who labor and are heavily burdened, and I will give you rest. Take my yoke upon you, and learn from me, for I am gentle and humble in heart; and you will find rest for your souls. For my yoke is easy, and my burden is light.”"}},
+  {theme:"Under His wings",dr:{ref:"Psalm 90:4-5",text:"He will overshadow thee with his shoulders: and under his wings thou shalt trust. His truth shall compass thee with a shield: thou shalt not be afraid of the terror of the night."},web:{ref:"Psalm 91:4-5",text:"He will cover you with his feathers. Under his wings you will take refuge. His faithfulness is your shield and rampart. You shall not be afraid of the terror by night, nor of the arrow that flies by day…"}},
+  {theme:"He does not slumber",dr:{ref:"Psalm 120:3-4",text:"May he not suffer thy foot to be moved: neither let him slumber that keepeth thee. Behold he shall neither slumber nor sleep, that keepeth Israel."},web:{ref:"Psalm 121:3-4",text:"He will not allow your foot to be moved. He who keeps you will not slumber. Behold, he who keeps Israel will neither slumber nor sleep."}},
+  {theme:"Mercies new each morning",dr:{ref:"Lamentations 3:22-23",text:"The mercies of the Lord that we are not consumed: because his commiserations have not failed. They are new every morning, great is thy faithfulness."},web:{ref:"Lamentations 3:22-23",text:"It is because of Yahweh’s loving kindnesses that we are not consumed, because his compassion doesn’t fail. They are new every morning. Great is your faithfulness."}},
+  {theme:"Cast your care on Him",dr:{ref:"1 Peter 5:7",text:"Casting all your care upon him, for he hath care of you."},web:{ref:"1 Peter 5:7",text:"casting all your worries on him, because he cares for you."}},
+  {theme:"The peace of God",dr:{ref:"Philippians 4:6-7",text:"Be nothing solicitous; but in every thing, by prayer and supplication, with thanksgiving, let your petitions be made known to God. And the peace of God, which surpasseth all understanding, keep your hearts and minds in Christ Jesus."},web:{ref:"Philippians 4:6-7",text:"In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus."}},
+  {theme:"He is faithful to forgive",dr:{ref:"1 John 1:9",text:"If we confess our sins, he is faithful and just, to forgive us our sins, and to cleanse us from all iniquity."},web:{ref:"1 John 1:9",text:"If we confess our sins, he is faithful and righteous to forgive us the sins, and to cleanse us from all unrighteousness."}},
+  {theme:"Darkness is not dark to You",dr:{ref:"Psalm 138:11-12",text:"And I said: Perhaps darkness shall cover me: and night shall be my light in my pleasures. But darkness shall not be dark to thee, and night shall be light as day: the darkness thereof, and the light thereof are alike to thee."},web:{ref:"Psalm 139:11-12",text:"If I say, “Surely the darkness will overwhelm me. The light around me will be night,” even the darkness doesn’t hide from you, but the night shines as the day. The darkness is like light to you."}},
+  {theme:"Now let Your servant go in peace",dr:{ref:"Luke 2:29-32",text:"Now thou dost dismiss thy servant, O Lord, according to thy word in peace; Because my eyes have seen thy salvation, Which thou hast prepared before the face of all peoples: A light to the revelation of the Gentiles, and the glory of thy people Israel."},web:{ref:"Luke 2:29-32",text:"“Now you are releasing your servant, Master, according to your word, in peace; for my eyes have seen your salvation, which you have prepared before the face of all peoples; a light for revelation to the nations, and the glory of your people Israel.”"}},
+  {theme:"I remember You on my bed",dr:{ref:"Psalm 62:7-8",text:"If I have remembered thee upon my bed, I will meditate on thee in the morning: Because thou hast been my helper. And I will rejoice under the covert of thy wings."},web:{ref:"Psalm 63:6-7",text:"when I remember you on my bed, and think about you in the night watches. For you have been my help. I will rejoice in the shadow of your wings."}},
+  {theme:"Your sleep shall be sweet",dr:{ref:"Proverbs 3:24",text:"If thou sleep, thou shalt not fear: thou shalt rest, and thy sleep shall be sweet."},web:{ref:"Proverbs 3:24",text:"When you lie down, you will not be afraid. Yes, you will lie down, and your sleep will be sweet."}},
+  {theme:"Stay with us, Lord",dr:{ref:"Luke 24:29",text:"But they constrained him; saying: Stay with us, because it is towards evening, and the day is now far spent. And he went in with them."},web:{ref:"Luke 24:29",text:"They urged him, saying, “Stay with us, for it is almost evening, and the day is almost over.” He went in to stay with them."}},
+  {theme:"As far as east from west",dr:{ref:"Psalm 102:10-12",text:"He hath not dealt with us according to our sins: nor rewarded us according to our iniquities. For according to the height of the heaven above the earth: he hath strengthened his mercy towards them that fear him. As far as the east is from the west, so far hath he removed our iniquities from us."},web:{ref:"Psalm 103:10-12",text:"He has not dealt with us according to our sins, nor repaid us for our iniquities. For as the heavens are high above the earth, so great is his loving kindness toward those who fear him. As far as the east is from the west, so far has he removed our transgressions from us."}},
+  {theme:"Be still",dr:{ref:"Psalm 45:11",text:"Be still and see that I am God; I will be exalted among the nations, and I will be exalted in the earth."},web:{ref:"Psalm 46:10",text:"“Be still, and know that I am God. I will be exalted among the nations. I will be exalted in the earth.”"}},
+  {theme:"Enough for the day",dr:{ref:"Matthew 6:34",text:"Be not therefore solicitous for to morrow; for the morrow will be solicitous for itself. Sufficient for the day is the evil thereof."},web:{ref:"Matthew 6:34",text:"Therefore don’t be anxious for tomorrow, for tomorrow will be anxious for itself. Each day’s own evil is sufficient."}},
+  {theme:"A song in the night",dr:{ref:"Psalm 41:9",text:"In the daytime the Lord hath commanded his mercy; and a canticle to him in the night. With me is prayer to the God of my life."},web:{ref:"Psalm 42:8",text:"Yahweh will command his loving kindness in the daytime. In the night his song shall be with me: a prayer to the God of my life."}},
+  {theme:"Upon your bed",dr:{ref:"Psalm 4:5",text:"Be angry, and sin not: the things you say in your hearts, be sorry for them upon your beds."},web:{ref:"Psalm 4:4",text:"Stand in awe, and don’t sin. Search your own heart on your bed, and be still."}},
+  {theme:"Joy in the morning",dr:{ref:"Psalm 29:6",text:"For wrath is in his indignation; and life in his good will. In the evening weeping shall have place, and in the morning gladness."},web:{ref:"Psalm 30:5",text:"For his anger is but for a moment. His favor is for a lifetime. Weeping may stay for the night, but joy comes in the morning."}},
+  {theme:"Peace I leave with you",dr:{ref:"John 14:27",text:"Peace I leave with you, my peace I give unto you: not as the world giveth, do I give unto you. Let not your heart be troubled, nor let it be afraid."},web:{ref:"John 14:27",text:"Peace I leave with you. My peace I give to you; not as the world gives, I give to you. Don’t let your heart be troubled, neither let it be fearful."}},
+  {theme:"My soul waits",dr:{ref:"Psalm 129:5-6",text:"My soul hath hoped in the Lord. From the morning watch even until night, let Israel hope in the Lord."},web:{ref:"Psalm 130:5-6",text:"I wait for Yahweh. My soul waits. I hope in his word. My soul longs for the Lord more than watchmen long for the morning, more than watchmen for the morning."}},
+  {theme:"Bless the Lord by night",dr:{ref:"Psalm 133:1-2",text:"Behold now bless ye the Lord, all ye servants of the Lord: Who stand in the house of the Lord, in the courts of the house of our God. In the nights lift up your hands to the holy places, and bless ye the Lord."},web:{ref:"Psalm 134:1-2",text:"Look! Praise Yahweh, all you servants of Yahweh, who stand by night in Yahweh’s house! Lift up your hands in the sanctuary. Praise Yahweh!"}},
+  {theme:"All things work for good",dr:{ref:"Romans 8:28",text:"And we know that to them that love God, all things work together unto good, to such as, according to his purpose, are called to be saints."},web:{ref:"Romans 8:28",text:"We know that all things work together for good for those who love God, for those who are called according to his purpose."}},
+  {theme:"The Lord is my shepherd",dr:{ref:"Psalm 22:1-4",text:"The Lord ruleth me: and I shall want nothing. He hath set me in a place of pasture. He hath brought me up, on the water of refreshment: He hath converted my soul. He hath led me on the paths of justice, for his own name's sake. For though I should walk in the midst of the shadow of death, I will fear no evils, for thou art with me. Thy rod and thy staff, they have comforted me."},web:{ref:"Psalm 23:1-4",text:"Yahweh is my shepherd: I shall lack nothing. He makes me lie down in green pastures. He leads me beside still waters. He restores my soul. He guides me in the paths of righteousness for his name’s sake. Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me. Your rod and your staff, they comfort me."}},
+  {theme:"Faithful in little",dr:{ref:"Luke 16:10",text:"He that is faithful in that which is least, is faithful also in that which is greater: and he that is unjust in that which is little, is unjust also in that which is greater."},web:{ref:"Luke 16:10",text:"He who is faithful in a very little is faithful also in much. He who is dishonest in a very little is also dishonest in much."}},
+  {theme:"Before the sun goes down",dr:{ref:"Ephesians 4:26-27",text:"Be angry, and sin not. Let not the sun go down upon your anger. Give not place to the devil."},web:{ref:"Ephesians 4:26-27",text:"“Be angry, and don’t sin.” Don’t let the sun go down on your wrath, and don’t give place to the devil."}},
+  {theme:"A clean heart",dr:{ref:"Psalm 50:12",text:"Create a clean heart in me, O God: and renew a right spirit within my bowels."},web:{ref:"Psalm 51:10",text:"Create in me a clean heart, O God. Renew a right spirit within me."}},
+  {theme:"Search our ways",dr:{ref:"Lamentations 3:40-41",text:"Let us search our ways, and seek, and return to the Lord. Let us lift up our hearts with our hands to the Lord in the heavens."},web:{ref:"Lamentations 3:40-41",text:"Let us search and try our ways, and turn again to Yahweh. Let’s lift up our heart with our hands to God in the heavens."}},
+  {theme:"Search me, O God",dr:{ref:"Psalm 138:23-24",text:"Prove me, O God, and know my heart: examine me, and know my paths. And see if there be in me the way of iniquity: and lead me in the eternal way."},web:{ref:"Psalm 139:23-24",text:"Search me, God, and know my heart. Try me, and know my thoughts. See if there is any wicked way in me, and lead me in the everlasting way."}}
+];
+const APP_VERSION="1";
+const REQUIRE_PIN=true;
+const LS_KEY="intothyhands-data", THEME_KEY="intothyhands-theme", PIN_KEY="intothyhands-pin";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function blankState(){return{v:1,days:{},examen:{},resolutions:{},kept:{},badges:{},updatedAt:0}}
+let state=blankState();
+try{const raw=localStorage.getItem(LS_KEY);if(raw){const s=JSON.parse(raw);if(s&&s.days&&typeof s.days==="object")state=Object.assign(blankState(),s);}}catch(e){}
+
+/* ---------- dates: a night runs 4 AM to 4 AM, so prayers said after midnight count for the evening before ---------- */
+const NIGHT_ENDS=4;
+const pad=n=>String(n).padStart(2,"0");
+const dk=d=>{const x=new Date(d);return x.getFullYear()+"-"+pad(x.getMonth()+1)+"-"+pad(x.getDate())};
+const nightK=d=>{const x=new Date(d);x.setHours(x.getHours()-NIGHT_ENDS);return dk(x)};
+const fromDk=k=>{const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
+const addDays=(k,n)=>{const d=fromDk(k);d.setDate(d.getDate()+n);return dk(d)};
+const todayK=()=>nightK(new Date());
+const daysBetween=(a,b)=>Math.round((fromDk(b)-fromDk(a))/86400000);
+const fmtDate=iso=>new Date(iso).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"});
+const fmtLong=d=>new Date(d).toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+const fmtShort=iso=>new Date(iso).toLocaleDateString(undefined,{month:"short",day:"numeric"});
+const fmtTime=iso=>new Date(iso).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+const num=n=>n.toLocaleString();
+
+function save(){
+  state.updatedAt=Date.now();
+  try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}
+}
+
+/* ---------- On My Knees: if it lives on the same site, show this morning's resolution (read only) ---------- */
+function omk(){try{const d=JSON.parse(localStorage.getItem("onmyknees-data")||"null");return d&&d.days?d:null}catch(e){return null}}
+const omkResol=k=>{const d=omk();return d&&d.resolutions&&d.resolutions[k]&&d.resolutions[k].text?d.resolutions[k].text:""};
+
+/* ---------- tonight's passage: one a night, in turn ---------- */
+const passageIdx=k=>{const n=SCRIPTURE.length;return ((daysBetween("2026-01-01",k)%n)+n)%n};
+let bible="dr";try{bible=localStorage.getItem(LS_KEY+"-bible")==="web"?"web":"dr"}catch(e){}
+function scripture(k){const p=SCRIPTURE[passageIdx(k)],s=p[bible];return{theme:p.theme,ref:s.ref,text:s.text,bible:bible==="web"?"World English Bible":"Douay-Rheims"}}
+
+/* ---------- nights prayed ---------- */
+const prayedKeys=()=>Object.keys(state.days).sort();
+function streaks(){
+  const days=prayedKeys(),t=todayK();let longest=0,run=0,prev=null;
+  for(const k of days){run=(prev&&addDays(prev,1)===k)?run+1:1;longest=Math.max(longest,run);prev=k}
+  let k=state.days[t]?t:(state.days[addDays(t,-1)]?addDays(t,-1):null),cur=0;
+  while(k&&state.days[k]){cur++;k=addDays(k,-1)}
+  return{cur,longest};
+}
+function addDay(k,o){
+  const t=todayK();let at,set=false;if(k===t)at=new Date().toISOString();else{const d=fromDk(k);d.setHours(21,0,0,0);at=d.toISOString();set=true}
+  state.days[k]={at,src:o.src||"mark",bible:o.bible||"",set};save();render();evalBadges(true);
+}
+function unmarkDay(k){
+  delete state.days[k];clearSecGold(k);save();render();evalBadges(false);
+  if(!$("prayOverlay").hidden)redrawKeepingPlace();
+}
+
+/* ---------- look back (examen) ---------- */
+const exGet=k=>{const e=state.examen[k];return e?{thanks:(e.thanks||[]).slice(0,3),saw:e.saw||"",fell:e.fell||"",updatedAt:e.updatedAt}:{thanks:[],saw:"",fell:""}};
+const thanksOf=k=>exGet(k).thanks.map(s=>(s||"").trim()).filter(Boolean);
+const exHas=k=>{const e=exGet(k);return thanksOf(k).length>0||!!e.saw.trim()||!!e.fell.trim()};
+function setEx(k,part,val){
+  const e=state.examen[k]||{thanks:["","",""],saw:"",fell:""};
+  if(part==="thanks"){e.thanks=e.thanks||["","",""];e.thanks[val.i]=val.v}else e[part]=val;
+  e.updatedAt=new Date().toISOString();state.examen[k]=e;
+  if(!exHas(k))delete state.examen[k];
+  save();
+}
+
+/* ---------- tomorrow I will… and whether last night's was kept ---------- */
+const resolGet=k=>state.resolutions[k]&&state.resolutions[k].text?state.resolutions[k].text:"";
+function setResol(k,text){
+  text=(text||"").trim();
+  if(text)state.resolutions[k]={text,at:(state.resolutions[k]&&state.resolutions[k].at)||new Date().toISOString()};else delete state.resolutions[k];
+  save();render();evalBadges(true);if(!$("prayOverlay").hidden)redrawKeepingPlace();
+}
+const keptGet=k=>state.kept[k]&&state.kept[k].v||"";
+function setKept(k,v){
+  if(!v||keptGet(k)===v)delete state.kept[k];else state.kept[k]={v,at:new Date().toISOString()};
+  save();render();evalBadges(true);if(!$("prayOverlay").hidden)redrawKeepingPlace();
+}
+const keptHtml=k=>{const y=resolGet(addDays(k,-1));if(!y)return "";const v=keptGet(k);
+  return `<div class="last-resol"><span class="label">${k===todayK()?"Last night":"The night before"} you resolved</span><p>${esc(y)}</p>
+    <div class="kept-row" data-kk="${k}"><button type="button" data-kv="yes" aria-pressed="${v==="yes"}">I kept it</button><button type="button" class="no" data-kv="no" aria-pressed="${v==="no"}">Not today</button></div></div>`};
+document.addEventListener("click",e=>{const b=e.target.closest(".kept-row [data-kv]");if(!b)return;const k=b.closest(".kept-row").dataset.kk;
+  const was=keptGet(k);setKept(k,b.dataset.kv);
+  if(keptGet(k)==="yes"&&was!=="yes")toast("Thanks be to God.");else if(keptGet(k)==="no"&&was!=="no")toast("Tomorrow is a new day. Begin again.")});
+
+const STAR_PTS="0.00,-7.50 1.88,-2.59 7.13,-2.32 3.04,0.99 4.41,6.07 0.00,3.20 -4.41,6.07 -3.04,0.99 -7.13,-2.32 -1.88,-2.59";
+const starSvg=cls=>`<svg class="${cls}" viewBox="-8 -8 16 16" aria-hidden="true"><polygon class="refl-star" points="${STAR_PTS}"/></svg>`;
+const checkSvg=()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--gold)"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="var(--gold-ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+/* =====================================================================
+   The night: a cross on a hill at dusk. Before you pray the moon waits
+   below the hill; once you have prayed, it has risen and the stars shine.
+   ===================================================================== */
+function nightSvg(risen){
+  const pts=[[22,22],[52,48],[84,14],[118,36],[150,12],[186,30],[214,10],[262,26],[296,46],[36,78],[100,64],[192,84],[280,74],[136,86],[70,100],[300,14]];
+  const stars=pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%4?1:1.5}" fill="#fff" opacity="${risen?.95:(i%3?0:.45)}"/>`).join("");
+  return `<svg class="night${risen?" risen":""}" viewBox="0 0 320 170" role="img" aria-label="${risen?"The moon has risen over the cross and the stars are out":"Dusk falls behind the cross on the hill"}">
+  <defs><linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset=".6" style="stop-color:var(--sky2)"/><stop offset="1" style="stop-color:var(--sky3)"/></linearGradient>
+  <radialGradient id="nglow"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset=".55" stop-color="#fff0c8" stop-opacity=".12"/><stop offset="1" stop-color="#fff0c8" stop-opacity="0"/></radialGradient>
+  <mask id="ncres"><rect x="180" y="0" width="100" height="120" fill="#fff"/><circle cx="242" cy="44" r="17" fill="#000"/></mask></defs>
+  <rect width="320" height="170" fill="url(#nsky)"/>
+  <rect class="dark" width="320" height="170" fill="#05061a" opacity="${risen?.45:0}"/>
+  <g class="stars">${stars}</g>
+  <g class="moon" style="transform:translateY(${risen?0:78}px)"><circle cx="232" cy="50" r="46" fill="url(#nglow)"/><circle cx="232" cy="50" r="19" style="fill:var(--moon,#f6efd6)" mask="url(#ncres)"/></g>
+  <path d="M0,118 Q70,98 150,112 T320,104 V170 H0Z" style="fill:var(--hill2)"/>
+  <path d="M0,150 Q160,96 320,150 V170 H0Z" style="fill:var(--hill)"/>
+  <rect x="156.5" y="50" width="7" height="76" rx="1" style="fill:var(--hill)"/><rect x="142" y="66" width="36" height="7" rx="1" style="fill:var(--hill)"/>
+</svg>`;
+}
+
+function drawToday(){
+  const t=todayK(),day=state.days[t],c=$("todayCard"),sc=scripture(t);
+  const status=day?`<div class="today-status done">${checkSvg()}<span>${day.src==="app"?"Prayed tonight":"Marked prayed tonight"} at ${fmtTime(day.at)}</span></div>`
+    :`<div class="today-status"><span style="color:var(--muted)">Not yet prayed tonight</span></div>`;
+  c.innerHTML=`<span class="label">Tonight · ${esc(fmtLong(fromDk(t)))}</span>
+    <p class="today-set">${esc(sc.theme)}</p><p class="today-why">Tonight’s Scripture: ${esc(sc.ref)}</p>
+    <div class="night-box">${nightSvg(!!day)}</div><p class="night-cap">${day?"Into Thy hands, Lord. Sleep in peace.":"Make the Sign of the Cross, and look back on your day with God."}</p>
+    ${status}<div class="actions"><button class="btn primary" id="prayBtn">Pray tonight’s prayers</button>${day?`<button class="btn" id="unmarkBtn">Unmark tonight</button>`:`<button class="btn gold" id="markBtn">Mark tonight prayed</button>`}</div>
+    <div class="link-row"><button class="link-btn" id="todayExBtn">${exHas(t)?"See how I looked back":"Look back on today"}</button><button class="link-btn" id="todayDayBtn">See tonight</button></div>`;
+  $("prayBtn").onclick=()=>openPrayers(t);
+  if($("markBtn"))$("markBtn").onclick=()=>openMark(t);
+  if($("unmarkBtn"))$("unmarkBtn").onclick=()=>confirmBox("Unmark tonight?","Tonight will show as not prayed, and tonight’s prayers go back to the start: no gold. What you wrote stays.","Unmark",()=>{unmarkDay(t);toast("Tonight unmarked")});
+  $("todayExBtn").onclick=()=>openEx({k:t});
+  $("todayDayBtn").onclick=()=>openCalDay(t);
+}
+
+/* ---------- look back card ---------- */
+function exSumHtml(k,withResol){
+  const e=exGet(k),th=thanksOf(k),parts=[];
+  if(th.length)parts.push(`<h4>I thank You for</h4><ul>${th.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`);
+  if(e.saw.trim())parts.push(`<h4>Where I saw God</h4><p>${esc(e.saw.trim())}</p>`);
+  if(e.fell.trim())parts.push(`<h4>Where I fell short</h4><p>${esc(e.fell.trim())}</p>`);
+  if(withResol){const r=resolGet(k);if(r)parts.push(`<h4>Tomorrow I will</h4><p>${esc(r)}</p>`);
+    const y=resolGet(addDays(k,-1)),v=keptGet(k);if(y)parts.push(`<h4>The night before I resolved</h4><p>${esc(y)}${v?` <span class="chip${v==="yes"?" done":""}" style="font-style:normal">${v==="yes"?"Kept":"Not kept"}</span>`:""}</p>`)}
+  return parts.join("");
+}
+function drawExam(){
+  const t=todayK(),c=$("examCard"),has=exHas(t),mr=omkResol(t);
+  c.innerHTML=`<div class="intent-row"><h2>Look Back on Today</h2>${has?`<button class="link-btn" id="exEditBtn">Edit</button>`:""}</div>
+    ${mr?`<div class="last-resol"><span class="label">This morning you resolved</span><p>${esc(mr)}</p></div>`:""}
+    ${has?`<div class="ex-sum">${exSumHtml(t,false)}</div>`:`<p class="ex-empty">What are you thankful for today? Where did you see God, and where did you fall short?</p><div><button class="btn gold" id="exStartBtn" style="width:100%">Look back on today</button></div>`}`;
+  if($("exEditBtn"))$("exEditBtn").onclick=()=>openEx({k:t});
+  if($("exStartBtn"))$("exStartBtn").onclick=()=>openEx({k:t});
+}
+
+/* ---------- Tomorrow I will… ---------- */
+let editing=false;
+const chipsHtml=k=>{const cur=resolGet(k);return `<div class="pick-chips" data-rk="${k}">${RESOLUTIONS.map(r=>`<button type="button" data-r="${esc(r)}" class="${r===cur?"sel":""}">${esc(r)}</button>`).join("")}</div>`};
+function drawResol(){
+  const c=$("resolCard"),t=todayK(),cur=resolGet(t),kept=keptHtml(t);
+  if(editing){
+    c.innerHTML=`<label class="label" for="editResol">Tomorrow I will…</label><textarea id="editResol" style="min-height:80px" placeholder="One thing to do better tomorrow…">${esc(cur)}</textarea>
+      <div class="intent-row"><span class="meta">Shown in tonight’s prayers</span><span><button class="link-btn" id="editCancel">Cancel</button> <button class="link-btn" id="editSave">Save</button></span></div>`;
+    $("editResol").focus();
+    $("editCancel").onclick=()=>{editing=false;drawResol()};
+    $("editSave").onclick=()=>{const v=$("editResol").value.trim();editing=false;setResol(t,v);toast(v?"Resolution saved":"Resolution cleared")};
+    return;
+  }
+  c.innerHTML=`${kept}<span class="label">Tomorrow I will…</span>
+    <p class="resol-text${cur?"":" empty"}">${cur?esc(cur):"Choose one thing to do better tomorrow."}</p>
+    ${cur?"":chipsHtml(t)}
+    <div class="intent-row"><span></span><span>${cur?`<button class="link-btn" id="resolChange">Choose another</button> `:""}<button class="link-btn" id="resolOwn">${cur?"Edit":"Write my own"}</button></span></div>`;
+  if($("resolChange"))$("resolChange").onclick=()=>{delete state.resolutions[t];save();render();evalBadges(false)};
+  $("resolOwn").onclick=()=>{editing=true;drawResol()};
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".pick-chips [data-r]");if(!b)return;const k=b.closest(".pick-chips").dataset.rk;
+  setResol(k,b.dataset.r);toast("Resolution set. God give you grace for it.")});
+
+/* ---------- gentle notes ---------- */
+function drawDailyNote(){
+  const el=$("dailyNote"),t=todayK();el.hidden=true;
+  if(state.days[t])return;
+  const before=prayedKeys().filter(k=>k<t),st=streaks();
+  if(!before.length)return;
+  const last=before[before.length-1],gap=daysBetween(last,t);
+  if(gap===1&&st.cur>=2){el.textContent=`You’ve prayed ${st.cur} nights in a row. Whenever you’re ready, make the Sign of the Cross and begin.`;el.hidden=false}
+  else if(gap>=2){el.textContent=`Your last night prayer was ${fmtLong(fromDk(last))}. Missed nights happen to everyone, and God is glad whenever you return. Begin again tonight.`;el.hidden=false}
+}
+
+/* ---------- stats ---------- */
+function drawStats(){
+  const keys=prayedKeys(),st=streaks(),t=todayK(),mo=t.slice(0,7);
+  const box=(n,l,hl)=>`<div class="stat${hl?" hl":""}"><b>${n}</b><span>${l}</span></div>`;
+  const thanks=Object.keys(state.examen).reduce((a,k)=>a+thanksOf(k).length,0);
+  const kept=Object.values(state.kept).filter(x=>x&&x.v==="yes").length;
+  $("stats").innerHTML=box(num(keys.length),keys.length===1?"Night prayed":"Nights prayed",true)+box(num(st.cur),st.cur===1?"Night in a row":"Nights in a row")+box(num(st.longest),"Longest streak")+
+    box(num(keys.filter(k=>k.startsWith(mo)).length),"This month")+box(num(thanks),thanks===1?"Gift thanked for":"Gifts thanked for")+box(num(kept),kept===1?"Resolution kept":"Resolutions kept");
+}
+
+/* ---------- calendar, a month at a time ---------- */
+let calMonth=null;
+function drawCal(){
+  const tk=fromDk(todayK());if(!calMonth)calMonth={y:tk.getFullYear(),m:tk.getMonth()};
+  const {y,m}=calMonth,days=new Date(y,m+1,0).getDate(),lead=new Date(y,m,1).getDay(),t=todayK(),keys=prayedKeys();
+  const first=keys[0]?fromDk(keys[0]):tk,minM=Math.min(first.getFullYear()*12+first.getMonth(),tk.getFullYear()*12+tk.getMonth()-12);
+  const idx=y*12+m,maxM=tk.getFullYear()*12+tk.getMonth();
+  const title=new Date(y,m,1).toLocaleDateString(undefined,{month:"long",year:"numeric"});
+  let cells=["S","M","T","W","T","F","S"].map(w=>`<div class="cal-wd" aria-hidden="true">${w}</div>`).join("");
+  for(let i=0;i<lead;i++)cells+=`<div></div>`;
+  let prayed=0;
+  for(let d=1;d<=days;d++){
+    const k=`${y}-${pad(m+1)}-${pad(d)}`,p=state.days[k],fut=k>t,ex=exHas(k);
+    if(p)prayed++;
+    const cls=["cal-d",p?"p1":"",k===t?"today":"",fut?"future":""].join(" ");
+    const lbl=fromDk(k).toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})+(p?", prayed":", not prayed")+(ex?", has a look back":"");
+    cells+=`<button class="${cls}" data-k="${k}" ${fut?"disabled":""} aria-label="${esc(lbl)}">${d}${ex?starSvg("st"):""}</button>`;
+  }
+  $("calCard").innerHTML=`<div class="cal-head"><button class="cal-nav" id="calPrev" aria-label="Previous month" ${idx<=minM?"disabled":""}>‹</button><h2>${esc(title)}</h2><button class="cal-nav" id="calNext" aria-label="Next month" ${idx>=maxM?"disabled":""}>›</button></div>
+    <div class="cal-grid">${cells}</div>
+    <div class="cal-legend"><span><i style="background:var(--deep)"></i>Prayed</span><span><i style="box-shadow:0 0 0 2px var(--dawn)"></i>Tonight</span><span><svg width="12" height="12" viewBox="-8 -8 16 16" aria-hidden="true" style="vertical-align:-1px;margin-right:4px"><polygon class="refl-star" points="${STAR_PTS}"/></svg>Looked back</span><span style="margin-left:auto">${prayed} ${prayed===1?"night":"nights"} prayed</span></div>`;
+  $("calPrev").onclick=()=>{const i=idx-1;calMonth={y:Math.floor(i/12),m:i%12};drawCal()};
+  $("calNext").onclick=()=>{const i=idx+1;calMonth={y:Math.floor(i/12),m:i%12};drawCal()};
+}
+$("calCard").addEventListener("click",e=>{const b=e.target.closest(".cal-d");if(b&&!b.disabled)openCalDay(b.dataset.k)});
+
+let calDayK=null;
+function openCalDay(k){calDayK=k;drawCalDay();show("calDayOverlay")}
+function drawCalDay(){
+  const k=calDayK,p=state.days[k],t=todayK();
+  $("calDayTitle").textContent=k===t?`Tonight, ${fmtShort(fromDk(k))}`:fmtLong(fromDk(k));
+  $("calDayMeta").textContent=(p?`${p.src==="app"?"Prayed here":"Marked prayed"}${p.set?"":` at ${fmtTime(p.at)}`}`:(k===t?"Not yet prayed tonight.":"Not marked as prayed."))+` · ${SCRIPTURE[passageIdx(k)].theme}`;
+  const sum=exSumHtml(k,true);$("calDayEx").hidden=!sum;$("calDayExBody").innerHTML=sum;
+  $("calDayExBtn").textContent=exHas(k)?"Edit the look back":"Look back on this day";
+  const add=$("calDayAdd");add.textContent=p?(k===t?"Unmark tonight":"Unmark this night"):(k===t?"Mark tonight prayed":"I prayed this night");
+  add.classList.toggle("rose",!!p);
+}
+$("calDayClose").onclick=()=>hide("calDayOverlay");
+$("calDayExBtn").onclick=()=>{hide("calDayOverlay");openEx({k:calDayK,back:"calDayOverlay"})};
+$("calDayPray").onclick=()=>{hide("calDayOverlay");openPrayers(calDayK)};
+$("calDayAdd").onclick=()=>{const k=calDayK;hide("calDayOverlay");
+  if(state.days[k])confirmBox(k===todayK()?"Unmark tonight?":"Unmark this night?",`${fmtLong(fromDk(k))} will show as not prayed, and that night’s prayers go back to the start: no gold.`,"Unmark",()=>{unmarkDay(k);toast("Night unmarked");drawCalDay();show("calDayOverlay")},()=>show("calDayOverlay"));
+  else openMark(k)};
+
+/* ---------- recent nights ---------- */
+function drawPast(){
+  const set=new Set([...prayedKeys(),...Object.keys(state.examen).filter(exHas),...Object.keys(state.resolutions).filter(resolGet)]);
+  const ks=[...set].sort().reverse().slice(0,7);
+  $("pastList").innerHTML=ks.length?ks.map(k=>{const th=thanksOf(k),r=resolGet(k);
+    const main=th.length?`Thankful for ${th[0]}${th.length>1?` and ${th.length-1} more`:""}`:(exHas(k)?"Looked back on the day":"Prayed");
+    return `<li><span class="rd">${k===todayK()?"Tonight":esc(fmtShort(fromDk(k)))}</span><span class="rt">${esc(main)}${r?`<small>Next day: ${esc(r)}</small>`:""}</span>${state.days[k]?`<span class="rk" title="Prayed that night">${checkSvg()}</span>`:""}</li>`}).join("")
+    :`<li style="border:none"><span class="empty-hist">Each night you pray and look back will be listed here.</span></li>`;
+}
+
+/* ---------- mark a night prayed (prayed without the app) ---------- */
+let markK=null;
+function openMark(k){
+  markK=k;const t=todayK();
+  $("markTitle").textContent=k===t?"Mark tonight prayed":"Mark a night prayed";
+  $("markMeta").textContent=(k===t?`For tonight, ${fmtLong(fromDk(t))}.`:`For the night of ${fmtLong(fromDk(k))}.`)+" Use this when you prayed without the app.";
+  show("markOverlay");
+}
+$("markCancel").onclick=()=>hide("markOverlay");
+$("markGo").onclick=()=>{const k=markK,t=todayK();hide("markOverlay");
+  addDay(k,{src:"mark"});
+  toast(k===t?"Tonight is marked prayed. Sleep in peace.":`Marked prayed for ${fmtShort(fromDk(k))}`)};
+
+/* ---------- confirm box ---------- */
+let confirmCb=null,confirmCancelCb=null;
+function confirmBox(title,text,yes,cb,cancelCb){$("confirmTitle").textContent=title;$("confirmText").textContent=text;$("confirmYes").textContent=yes;confirmCb=cb;confirmCancelCb=cancelCb||null;show("confirmOverlay")}
+$("confirmNo").onclick=()=>{hide("confirmOverlay");const c=confirmCancelCb;confirmCb=confirmCancelCb=null;if(c)c()};
+$("confirmYes").onclick=()=>{hide("confirmOverlay");const c=confirmCb;confirmCb=confirmCancelCb=null;if(c)c()};
+
+/* ---------- look back dialog ---------- */
+const exFields=(k,pre)=>{const e=exGet(k),th=[0,1,2].map(i=>e.thanks[i]||"");
+  return `<span class="ex-q">I thank You, Lord, for…</span><div class="thanks-in">${th.map((v,i)=>`<label><span>✦</span><input class="line-in" type="text" data-ex="thanks" data-i="${i}" data-ek="${k}" id="${pre}th${i}" value="${esc(v)}" placeholder="${["A gift from today","Another","One more"][i]}" aria-label="Thankful for, ${i+1}" enterkeyhint="next" maxlength="200"></label>`).join("")}</div>
+  <label class="ex-q" for="${pre}saw">Where did I see God today?</label><textarea id="${pre}saw" data-ex="saw" data-ek="${k}" placeholder="A moment of grace, kindness or peace…">${esc(e.saw)}</textarea>
+  <label class="ex-q" for="${pre}fell">Where did I fall short?</label><textarea id="${pre}fell" data-ex="fell" data-ek="${k}" placeholder="Something to bring to God, and maybe to Confession…">${esc(e.fell)}</textarea>`};
+let exCtx=null,exDelArmed=false;
+function openEx(c){
+  exCtx=c;const k=c.k;
+  $("exTitle").textContent=k===todayK()?"Look back on today":`Look back on ${fmtShort(fromDk(k))}`;
+  const mr=omkResol(k),e=exGet(k);
+  $("exMeta").textContent=[mr?`This morning you resolved: ${mr}`:"",exHas(k)&&e.updatedAt?`Last saved ${fmtShort(e.updatedAt)}`:""].filter(Boolean).join(" · ");
+  $("exForm").innerHTML=exFields(k,"d");
+  exDelArmed=false;$("exDelete").textContent="Delete this look back";$("exDelete").hidden=!exHas(k);
+  show("exOverlay");
+}
+function exBack(){const b=exCtx&&exCtx.back;if(b==="calDayOverlay"){drawCalDay();show(b)}}
+$("exCancel").onclick=()=>{hide("exOverlay");exBack()};
+$("exSave").onclick=()=>{
+  const k=exCtx.k,had=exHas(k);
+  [0,1,2].forEach(i=>setEx(k,"thanks",{i,v:$("dth"+i).value.trim()}));setEx(k,"saw",$("dsaw").value.trim());setEx(k,"fell",$("dfell").value.trim());
+  render();hide("exOverlay");toast(exHas(k)?"Saved. Thanks be to God.":had?"Look back removed":"Nothing written yet");evalBadges(true);exBack();
+  if(!$("prayOverlay").hidden)redrawKeepingPlace();
+};
+$("exDelete").onclick=()=>{
+  if(!exDelArmed){exDelArmed=true;$("exDelete").textContent="Tap again to delete this look back";return}
+  delete state.examen[exCtx.k];save();render();hide("exOverlay");toast("Look back deleted");evalBadges(false);exBack();
+};
+/* =====================================================================
+   Achievements
+   ===================================================================== */
+const B=(id,name,hint,icon,label)=>({id,name,hint,icon,label});
+const BADGES=[
+  B("first","First Night","Pray your first night prayers","moon"),
+  B("streak3","3 Nights in a Row","Pray 3 nights in a row","flame","3"),
+  B("streak7","7 Nights in a Row","Pray 7 nights in a row","flame","7"),
+  B("streak14","14 Nights in a Row","Pray 14 nights in a row","flame","14"),
+  B("streak30","30 Nights in a Row","Pray 30 nights in a row","flame","30"),
+  B("streak40","Forty Nights","Pray 40 nights in a row","flame","40"),
+  B("streak100","100 in a Row","Pray 100 nights in a row","flame","100"),
+  B("streak365","A Year of Nights","Pray 365 nights in a row","flame","365"),
+  B("total10","10 Nights","Pray on 10 nights in all","moonN","10"),
+  B("total50","50 Nights","Pray on 50 nights in all","moonN","50"),
+  B("total100","100 Nights","Pray on 100 nights in all","moonN","100"),
+  B("total365","365 Nights","Pray on 365 nights in all","moonN","365"),
+  B("week","A Full Week","Pray every night of one week, Sunday to Saturday","week"),
+  B("month","A Full Month","Pray every night of one calendar month","month"),
+  B("sundays","Four Sundays","Pray on four Sunday nights in a row","cross","4"),
+  B("thanks1","First Thanks","Thank God for a gift from your day","heart"),
+  B("thanks100","A Grateful Heart","Thank God for 100 gifts in all","heart","100"),
+  B("examen1","First Look Back","Look back on your day for the first time","quill"),
+  B("examen30","30 Looks Back","Look back on your day on 30 different days","stars","30"),
+  B("kept1","Kept My Word","Keep a resolution you made the night before","check"),
+  B("kept30","Faithful in Little","Keep 30 resolutions in all","check","30"),
+  B("bible","Both Bibles","Finish your prayers once with the Douay-Rheims and once with the World English Bible","book"),
+  B("morningEvening","Morning and Evening","Pray On My Knees in the morning and Into Thy Hands that night","sunmoon"),
+  B("allSouls","All Souls","Pray on the night of All Souls’ Day, November 2","candle"),
+  B("silentNight","Silent Night","Pray on Christmas Eve, December 24","bethlehem")
+];
+const STICKY=["morningEvening"]; // earned from On My Knees: kept even if that app's history is cleared
+function earnedDates(){
+  const D=state.days,keys=prayedKeys(),e={},at=k=>D[k].at;
+  const firstAt=list=>list.every(k=>D[k])?list.map(at).sort().pop():null;
+  const earliest=(id,v)=>{if(v&&(!e[id]||v<e[id]))e[id]=v};
+  if(keys.length)e.first=at(keys[0]);
+  let run=0,prev=null;
+  for(const k of keys){run=(prev&&addDays(prev,1)===k)?run+1:1;prev=k;for(const n of[3,7,14,30,40,100,365])if(run===n&&!e["streak"+n])e["streak"+n]=at(k)}
+  for(const n of[10,50,100,365])if(keys.length>=n)e["total"+n]=at(keys[n-1]);
+  const months={},om=omk();
+  for(const k of keys){
+    const d=fromDk(k);
+    if(d.getDay()===0)earliest("week",firstAt([0,1,2,3,4,5,6].map(i=>addDays(k,i))));
+    (months[k.slice(0,7)]=months[k.slice(0,7)]||[]).push(k);
+    if(k.slice(5)==="11-02")earliest("allSouls",at(k));
+    if(k.slice(5)==="12-24")earliest("silentNight",at(k));
+    if(om&&om.days[k])earliest("morningEvening",at(k));
+  }
+  for(const m in months){const [y,mo]=m.split("-").map(Number);if(months[m].length===new Date(y,mo,0).getDate())earliest("month",months[m].map(at).sort().pop())}
+  const suns=keys.filter(k=>fromDk(k).getDay()===0);let sr=0,sp=null;
+  for(const k of suns){sr=(sp&&addDays(sp,7)===k)?sr+1:1;sp=k;if(sr===4&&!e.sundays)e.sundays=at(k)}
+  const dr=keys.filter(k=>D[k].src==="app"&&D[k].bible==="dr").map(at).sort()[0],web=keys.filter(k=>D[k].src==="app"&&D[k].bible==="web").map(at).sort()[0];
+  if(dr&&web)e.bible=dr>web?dr:web;
+  // gifts thanked for, counted in order of the days they belong to
+  let tc=0;for(const k of Object.keys(state.examen).sort()){const n=thanksOf(k).length,u=state.examen[k].updatedAt;if(!n)continue;
+    if(tc===0)e.thanks1=u;if(tc<100&&tc+n>=100)e.thanks100=u;tc+=n}
+  const ex=Object.keys(state.examen).sort().filter(exHas).map(k=>state.examen[k].updatedAt);
+  if(ex.length)e.examen1=ex[0];if(ex.length>=30)e.examen30=ex[29];
+  const kp=Object.values(state.kept).filter(x=>x&&x.v==="yes").map(x=>x.at).sort();
+  if(kp.length)e.kept1=kp[0];if(kp.length>=30)e.kept30=kp[29];
+  return e;
+}
+function evalBadges(announce){
+  const e=earnedDates(),fresh=[];
+  for(const b of BADGES){
+    if(e[b.id]&&!state.badges[b.id]){state.badges[b.id]=e[b.id];fresh.push(b)}
+    else if(e[b.id]&&state.badges[b.id]!==e[b.id]&&!STICKY.includes(b.id))state.badges[b.id]=e[b.id];
+    else if(!e[b.id]&&state.badges[b.id]&&!(STICKY.includes(b.id)&&prayedKeys().length))delete state.badges[b.id];
+  }
+  save();drawBadges();
+  if(announce&&fresh.length)showBadges(fresh,true);
+}
+/* medal icons */
+const txt=(t,y,fs,x)=>`<text class="m-txt" x="${x||0}" y="${y}" font-size="${fs}">${esc(t)}</text>`;
+const starP=(x,y,s,cls)=>`<polygon class="${cls||"m-star"}" transform="translate(${x},${y}) scale(${s})" points="${STAR_PTS}"/>`;
+const mFlame=(x,y,s)=>`<path class="m-flame" transform="translate(${x},${y}) scale(${s||1})" d="M0,-9 C3,-5 3,-2 0,-.5 C-3,-2 -3,-5 0,-9Z"/>`;
+const mCross=(x,y,s,cls)=>`<g transform="translate(${x},${y}) scale(${s})"><rect class="${cls||"m-ink"}" x="-2.2" y="-13" width="4.4" height="26" rx=".8"/><rect class="${cls||"m-ink"}" x="-9" y="-7" width="18" height="4.2" rx=".8"/></g>`;
+// a crescent: the outer circle less an offset circle, drawn as one path
+const mMoon=(x,y,r,cls)=>{const a=r*.78;return `<path class="${cls||"m-moon"}" transform="translate(${x},${y})" d="M${(a*.62).toFixed(2)},${(-a*.78).toFixed(2)} A${r},${r} 0 1 0 ${(a*.62).toFixed(2)},${(a*.78).toFixed(2)} A${(r*.82).toFixed(2)},${(r*.82).toFixed(2)} 0 1 1 ${(a*.62).toFixed(2)},${(-a*.78).toFixed(2)}Z"/>`};
+const MEDAL_ICON={
+  moon:b=>mMoon(-2,-1,15)+starP(12,-12,.6)+starP(14,8,.45),
+  moonN:b=>mMoon(-1,-6,11)+starP(11,-13,.45)+txt(b.label,17,b.label.length>2?10:13),
+  flame:b=>mFlame(0,-3,1.9)+txt(b.label,17,b.label.length>2?10:b.label.length>1?12:14),
+  week:b=>[0,1,2,3,4,5,6].map(i=>`<circle class="${i===0?"m-deep":"m-ink"}" cx="${-15+5*i}" cy="12" r="2.2"/>`).join("")+txt("7",5,19),
+  month:b=>`<rect class="m-inks" x="-14" y="-12" width="28" height="26" rx="3"/><path class="m-inks" d="M-14,-5 H14 M-8,-16 v6 M8,-16 v6"/>`+txt("31",10,13),
+  cross:b=>mCross(0,-4,1,"m-ink")+txt(b.label,20,11),
+  heart:b=>`<path class="m-rose" transform="translate(0,${b.label?-5:0}) scale(${b.label?.9:1.15})" d="M0,10 C-14,1 -15,-8 -8,-11 C-4,-12.5 -1,-10 0,-7 C1,-10 4,-12.5 8,-11 C15,-8 14,1 0,10Z"/>`+(b.label?txt(b.label,19,11):""),
+  check:b=>`<path class="m-inks" style="stroke-width:3.4" d="M-11,${b.label?-4:0} L-3,${b.label?4:8} L12,${b.label?-13:-9}"/>`+(b.label?txt(b.label,19,12):""),
+  quill:b=>`<path class="m-deep" d="M-9,14 C-6,0 2,-12 13,-17 C10,-6 3,4 -7,15Z"/><path class="m-ink" d="M-11,17 l2,-4 2.5,2z"/>`+starP(11,9,.6),
+  stars:b=>starP(0,-7,1.2)+txt(b.label,16,13),
+  book:b=>`<path class="m-white" d="M0,-6 C-6,-10 -13,-10 -17,-7 V12 C-13,9 -6,9 0,13Z"/><path class="m-white" d="M0,-6 C6,-10 13,-10 17,-7 V12 C13,9 6,9 0,13Z"/>`+mCross(-8.5,2,.34,"m-dawn")+mCross(8.5,2,.34,"m-deep"),
+  sunmoon:b=>`<circle class="m-sun" cx="-8" cy="-2" r="8"/><path class="m-inks" style="stroke-width:1.6" d="M-8,-14 v-3 M-18,-2 h-3 M-15,-10 l-2,-2 M-15,6 l-2,2"/>`+mMoon(9,1,9),
+  candle:b=>`<rect class="m-white" x="-5" y="-4" width="10" height="20" rx="1.5"/><path class="m-inks" style="stroke-width:1.4" d="M0,-4 v-3"/>`+mFlame(0,-6,1.25)+`<path class="m-inks" d="M-11,17 H11"/>`,
+  bethlehem:b=>`<path class="m-star" d="M0,-18 L2.4,-4 L14,0 L2.4,4 L0,18 L-2.4,4 L-14,0 L-2.4,-4Z"/><path class="m-star" transform="rotate(45) scale(.55)" d="M0,-18 L2.4,-4 L14,0 L2.4,4 L0,18 L-2.4,4 L-14,0 L-2.4,-4Z"/>`
+};
+function medalSvg(b,on){
+  return `<svg class="medal${on?"":" locked"}" viewBox="-36 -36 72 72" aria-hidden="true"><circle class="m-bg" r="32"/><circle class="m-ring" r="26.5"/>${MEDAL_ICON[b.icon](b)}${on?"":`<g transform="translate(22,22)"><circle r="9" style="fill:var(--paper)"/><rect class="m-lock" x="-4.5" y="-1" width="9" height="7" rx="1.2"/><path class="m-lock-s" style="stroke-width:1.6" d="M-2.6,-1 v-2.2 a2.6,2.6 0 0 1 5.2,0 v2.2"/></g>`}</svg>`;
+}
+function drawBadges(){
+  const got=BADGES.filter(b=>state.badges[b.id]).length;
+  $("badgeCount").textContent=`${got} of ${BADGES.length} earned`;
+  $("badges").innerHTML=BADGES.map(b=>{const d=state.badges[b.id];
+    return `<button class="badge${d?"":" locked"}" data-b="${b.id}" aria-label="${esc(b.name)}: ${d?`earned ${fmtDate(d)}`:`locked. ${esc(b.hint)}`}">${medalSvg(b,!!d)}<span class="b-name">${esc(b.name)}</span><span class="b-sub">${d?`Earned ${fmtShort(d)}${new Date(d).getFullYear()!==new Date().getFullYear()?", "+new Date(d).getFullYear():""}`:esc(b.hint)}</span></button>`}).join("");
+}
+$("badges").addEventListener("click",e=>{const el=e.target.closest("[data-b]");if(!el)return;const b=BADGES.find(x=>x.id===el.dataset.b);showBadges([b],false)});
+let badgeQueue=[];
+function showBadges(list,fresh){badgeQueue=list.map(b=>({b,fresh}));nextBadge()}
+function nextBadge(){
+  const it=badgeQueue.shift();if(!it){hide("badgeOverlay");return}
+  const {b,fresh}=it,d=state.badges[b.id];
+  $("badgeEyebrow").textContent=fresh?"Achievement unlocked":d?"Achievement":"Not yet earned";
+  $("badgeBig").innerHTML=medalSvg(b,!!d);
+  $("badgeTitle").textContent=b.name;
+  $("badgeText").textContent=d?`${b.hint}. Earned ${fmtDate(d)}.`:`${b.hint}.`;
+  $("badgeOk").textContent=fresh?"Thanks be to God":"Close";
+  show("badgeOverlay");if(fresh)celebrate();
+}
+$("badgeOk").onclick=()=>nextBadge();
+
+/* ---------- render ---------- */
+function render(){drawToday();drawExam();drawResol();drawDailyNote();drawStats();drawCal();drawPast();drawBadges()}
+
+/* =====================================================================
+   Prayers sheet
+   ===================================================================== */
+let prayCtx={k:todayK()};
+function applyBible(){$("bibleBtn").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.b===bible))}
+const lines=arr=>arr.map(([who,t])=>who==="rub"?`<p class="rub">${esc(t)}</p>`:who==="v"?`<p class="vr"><b>℣</b>${esc(t)}</p>`:who==="r"?`<p class="vr" style="margin-bottom:.8em"><b>℟</b>${esc(t)}</p>`:`<p class="ln">${esc(t)}</p>`).join("");
+function drawPrayers(){
+  const P=PRAYERS,k=prayCtx.k,t=todayK();
+  $("prayTitle").textContent="Night Prayers";applyBible();
+  let h=`<div class="day-info"><b>${k===t?"Tonight":esc(fmtLong(fromDk(k)))}</b>${k===t?esc(fmtLong(fromDk(k))):"Praying for a past night"}</div>`;
+  const sec=(n,title,sub,body)=>`<details><summary><span class="n">${n}</span><span class="st-t">${title}${sub?`<span class="sum-sub">${esc(sub)}</span>`:""}</span></summary><div class="prayer">${body}</div></details>`;
+  let i=1;
+  h+=sec(i++,"Sign of the Cross","Begin in God’s presence",lines(P.signOfCross));
+  h+=sec(i++,"Evening Prayer","At the close of the day",lines(P.evening));
+  const sc=scripture(k);
+  h+=sec(i++,"Tonight’s Scripture",`${sc.theme} · ${sc.ref}`,`<p class="ref-line">${esc(sc.ref)} · ${sc.bible}</p><p class="ln verse">${esc(sc.text)}</p><p class="rub">Read it slowly, and let one phrase stay with you tonight.</p>`);
+  const th=thanksOf(k);
+  h+=sec(i++,"Give Thanks",th.length?`${th.length} ${th.length===1?"gift":"gifts"} named`:"Up to three gifts from today",`<p class="rub">${esc(P.thanksRubric)}</p>${exFields(k,"s").split('<label class="ex-q" for="ssaw"')[0]}<p class="saved-hint" data-hint="thanks"></p>`);
+  h+=sec(i++,"Prayer for Light","Come, Holy Spirit",lines(P.light));
+  const mr=omkResol(k),kept=keptHtml(k),f=exFields(k,"s"),rv=f.slice(f.indexOf('<label class="ex-q" for="ssaw"'));
+  h+=sec(i++,"Look Back on the Day","Where I saw God, where I fell short",`<p class="rub">${esc(P.reviewRubric)}</p>${mr?`<div class="last-resol" style="margin-bottom:10px"><span class="label">This morning you resolved</span><p>${esc(mr)}</p></div>`:""}${kept?`<div style="margin-bottom:10px">${kept}</div>`:""}${rv}<p class="saved-hint" data-hint="review"></p>`);
+  h+=sec(i++,"Act of Contrition","",lines(P.contrition));
+  const rs=resolGet(k);
+  h+=sec(i++,"Tomorrow I Will…",rs||"One thing to do better",`<p class="rub">${esc(P.resolveRubric)}</p>${rs?`<p class="ln resol-text" style="font-size:inherit">${esc(rs)}</p><button class="link-btn" id="sheetResolChange">Choose another</button>`:chipsHtml(k)+`<p class="rub" style="margin-top:10px">Or write your own on the main page.</p>`}`);
+  h+=sec(i++,"Our Father","",lines(P.ourFather));
+  h+=sec(i++,"Hail Mary","",lines(P.hailMary));
+  h+=sec(i++,"Glory Be","",lines(P.gloryBe));
+  h+=sec(i++,"Into Thy Hands","From the Church’s Night Prayer",lines(P.intoThyHands)+`<h4>For this house</h4>`+lines(P.visit));
+  h+=sec(i++,"Night Prayer of St. Augustine","Watch, O Lord, with those who wake",lines(P.augustine));
+  h+=sec(i++,"Guardian Angel Prayer","Angel of God, my guardian dear",lines(P.angel));
+  h+=sec(i++,"Hail, Holy Queen","",lines(P.hailHolyQueen));
+  h+=sec(i++,"Closing","Into Your hands, Lord",lines(P.closing));
+  h+=`<div id="doneSlot" style="margin-top:14px">${doneBox()}</div>`;
+  $("prayBody").innerHTML=h;
+  if($("sheetResolChange"))$("sheetResolChange").onclick=()=>{delete state.resolutions[k];save();render();evalBadges(false);redrawKeepingPlace()};
+  applySecDone();bindDone();
+}
+// what you write in the sheet saves as you type; the rest of the page catches up when you leave the box
+let hintT;
+$("prayBody").addEventListener("input",e=>{const el=e.target.closest("[data-ex]");if(!el)return;const k=el.dataset.ek;
+  if(el.dataset.ex==="thanks")setEx(k,"thanks",{i:+el.dataset.i,v:el.value});else setEx(k,el.dataset.ex,el.value);
+  const hint=$("prayBody").querySelector(`[data-hint="${el.dataset.ex==="thanks"?"thanks":"review"}"]`);
+  if(hint){hint.textContent="Saved";clearTimeout(hintT);hintT=setTimeout(()=>{hint.textContent=""},1500)}});
+$("prayBody").addEventListener("change",e=>{if(!e.target.closest("[data-ex]"))return;render();evalBadges(true)});
+// the finish button at the very bottom: the night counts only when it is pressed
+function doneBox(){
+  const k=prayCtx.k,t=todayK(),d=state.days[k];
+  if(d){const st=streaks();
+    return `<div class="done-box" id="doneBox"><p>${k===t?"Tonight’s prayers are complete":"This night’s prayers are counted"}</p><span class="meta">${k===t&&st.cur>1?`${st.cur} nights in a row. `:""}Sleep in peace.</span><button class="link-btn" id="unmarkDoneBtn" style="color:var(--dawn);padding:0;min-height:36px">Unmark this night</button></div>`}
+  if(k>t)return `<div class="done-box" id="doneBox"><p>Not yet</p><span class="meta">This night hasn’t come yet.</span></div>`;
+  return `<div class="done-box" id="doneBox"><p>${k===t?"Finish tonight’s prayers":"Finish this night’s prayers"}</p><span class="meta">When you have prayed every part, tap below to count this night.</span><button class="btn primary" id="finishBtn">Amen. Prayers finished</button></div>`;
+}
+function bindDone(){
+  const f=$("finishBtn");if(f)f.onclick=()=>{const k=prayCtx.k;
+    const a=document.activeElement;if(a&&a.dataset&&a.dataset.ex)a.blur();
+    addDay(k,{src:"app",bible});
+    const done=secDone(k);[...$("prayBody").querySelectorAll(":scope > details")].forEach((_,i)=>{if(!done.includes(i+1))done.push(i+1)});saveSec();applySecDone();
+    $("doneSlot").innerHTML=doneBox();bindDone();toast("Prayers finished. Sleep in peace.")};
+  const u=$("unmarkDoneBtn");if(u)u.onclick=()=>{const k=prayCtx.k;confirmBox(k===todayK()?"Unmark tonight?":"Unmark this night?","This night will show as not prayed, and its prayers go back to the start: no gold. What you wrote stays.","Unmark",()=>{unmarkDay(k);toast("Night unmarked")})};
+}
+/* Opening a section yourself turns every section before it gold (kept for today only, per day of prayers). */
+let secState={day:"",d:{}};try{secState=JSON.parse(localStorage.getItem(LS_KEY+"-sec")||"null")||secState}catch(e){}
+function secDone(k){const t=new Date().toDateString();if(secState.day!==t)secState={day:t,d:{}};return secState.d[k]||(secState.d[k]=[])}
+function saveSec(){try{localStorage.setItem(LS_KEY+"-sec",JSON.stringify(secState))}catch(err){}}
+function applySecDone(){const done=secDone(prayCtx.k);
+  [...$("prayBody").querySelectorAll(":scope > details")].forEach((d,i)=>d.classList.toggle("sec-done",done.includes(i+1)))}
+$("prayBody").addEventListener("click",e=>{
+  const sm=e.target.closest("summary");if(!sm)return;const d=sm.parentElement;
+  if(d.parentElement!==$("prayBody")||d.open)return;   // only when you open a section yourself
+  const idx=[...$("prayBody").querySelectorAll(":scope > details")].indexOf(d)+1;if(idx<2)return;
+  const done=secDone(prayCtx.k);let changed=false;for(let i=1;i<idx;i++)if(!done.includes(i)){done.push(i);changed=true}
+  if(changed){saveSec();applySecDone()}
+});
+function clearSecGold(k){if(secState.d)delete secState.d[k];saveSec();if(!$("prayOverlay").hidden&&prayCtx.k===k)applySecDone()}
+function redrawKeepingPlace(){
+  if($("prayOverlay").hidden)return;
+  const sh=$("prayOverlay").querySelector(".sheet"),y=sh.scrollTop,open=[...$("prayBody").querySelectorAll("details")].map(d=>d.open);
+  drawPrayers();[...$("prayBody").querySelectorAll("details")].forEach((d,i)=>{if(i<open.length)d.open=open[i]});sh.scrollTop=y;
+}
+function openPrayers(k){prayCtx={k};show("prayOverlay");drawPrayers();$("prayOverlay").querySelector(".sheet").scrollTop=0}
+$("prayClose").onclick=()=>hide("prayOverlay");
+const FS_STEPS=[0.85,1,1.15,1.3,1.5,1.75];
+let fsIdx=1;try{const v=parseInt(localStorage.getItem(LS_KEY+"-fs"),10);if(v>=0&&v<FS_STEPS.length)fsIdx=v}catch(e){}
+function applyFs(){$("prayBody").style.setProperty("--ps",FS_STEPS[fsIdx]);$("fsDown").disabled=fsIdx===0;$("fsUp").disabled=fsIdx===FS_STEPS.length-1}
+function stepFs(d){fsIdx=Math.max(0,Math.min(FS_STEPS.length-1,fsIdx+d));try{localStorage.setItem(LS_KEY+"-fs",fsIdx)}catch(e){}applyFs()}
+$("bibleBtn").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b||b.dataset.b===bible)return;bible=b.dataset.b;
+  try{localStorage.setItem(LS_KEY+"-bible",bible)}catch(err){}applyBible();redrawKeepingPlace();toast(bible==="web"?"Verses from the World English Bible":"Verses from the Douay-Rheims")});applyBible();
+$("fsDown").onclick=()=>stepFs(-1);$("fsUp").onclick=()=>stepFs(1);applyFs();
+
+/* ---------- overlays, toast, celebration ---------- */
+function show(id){$(id).hidden=false}
+function hide(id){$(id).hidden=true}
+document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o){if(o.id==="badgeOverlay"){badgeQueue=[];}o.hidden=true}}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){badgeQueue=[];document.querySelectorAll(".overlay").forEach(o=>o.hidden=true)}});
+let toastT;
+function toast(msg){let t=document.querySelector(".toast");if(!t){t=document.createElement("div");t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3200)}
+function celebrate(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  for(let i=0;i<40;i++){const p=document.createElement("div");p.className="spark"+(i%5===0?" v":i%7===0?" r":"");
+    p.style.left=Math.random()*100+"vw";p.style.setProperty("--dx",(Math.random()*120-60)+"px");p.style.setProperty("--rot","0deg");
+    const sz=5+Math.random()*6;p.style.width=p.style.height=sz+"px";
+    p.style.animationDuration=(3+Math.random()*3)+"s";p.style.animationDelay=(Math.random()*1.5)+"s";document.body.appendChild(p);setTimeout(()=>p.remove(),8000)}
+}
+
+/* ---------- theme ---------- */
+const THEMES=["auto","light","dark"];let theme="auto";
+try{theme=localStorage.getItem(THEME_KEY)||"auto"}catch(e){}
+function applyTheme(){if(theme==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",theme);
+  $("themeBtn").textContent=theme==="auto"?"Auto":theme==="light"?"Light":"Dark"}
+$("themeBtn").onclick=()=>{theme=THEMES[(THEMES.indexOf(theme)+1)%3];try{localStorage.setItem(THEME_KEY,theme)}catch(e){}applyTheme()};
+applyTheme();
+
+/* ---------- backup / restore ---------- */
+$("exportBtn").onclick=()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="into-thy-hands-backup-"+todayK()+".json";
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+  toast("Backup saved to your downloads");
+};
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!d.days||typeof d.days!=="object")throw 0;
+      state=Object.assign(blankState(),d);save();evalBadges(false);calMonth=null;render();toast("Backup restored");}catch(err){toast("That file isn’t an Into Thy Hands backup")}
+    e.target.value="";};
+  r.readAsText(f);
+};
+
+/* ---------- install to home screen ---------- */
+(function(){
+  const btn=$("installBtn");
+  const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+  const onWeb=location.protocol==="https:"||location.hostname==="localhost";
+  const ua=navigator.userAgent;
+  const isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const shareIcon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+  const plusIcon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+  let deferred=null;
+  if(standalone()||!onWeb)return;
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;btn.hidden=false});
+  window.addEventListener("appinstalled",()=>{btn.hidden=true;deferred=null;toast("Installed. Look for the moon and cross on your home screen.")});
+  if(isIOS)btn.hidden=false;
+  else setTimeout(()=>{btn.hidden=false},2500);
+  function guide(){
+    const steps=isIOS?[
+      `Tap the <strong>Share</strong> button ${shareIcon} in Safari’s toolbar (at the bottom of the screen, or at the top on iPad).`,
+      `Scroll down and tap <strong>Add to Home Screen</strong> ${plusIcon}.`,
+      `Tap <strong>Add</strong>. The moon and cross will appear on your home screen.`
+    ]:[
+      `Open your browser’s menu (usually <strong>⋮</strong> or <strong>☰</strong>).`,
+      `Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.`,
+      `Confirm, and the moon and cross will appear on your home screen.`
+    ];
+    $("installSteps").innerHTML=steps.map(t=>`<li><span>${t}</span></li>`).join("");
+    show("installOverlay");
+  }
+  btn.onclick=async()=>{
+    if(deferred){deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;if(r&&r.outcome==="accepted")btn.hidden=true;return}
+    guide();
+  };
+  $("installDone").onclick=()=>hide("installOverlay");
+})();
+
+/* ---------- PIN lock ---------- */
+let pinRec=null;try{pinRec=JSON.parse(localStorage.getItem(PIN_KEY)||"null")}catch(e){}
+function h53(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+const hashPin=(pin,salt)=>h53(salt+":"+pin+":hands");
+let lockMode="enter",entry="",firstPin="",fails=0;
+const wrapEl=document.querySelector(".wrap");
+function setLockText(title,msg,err){$("lockTitle").textContent=title;$("lockMsg").textContent=msg||"";$("lockMsg").classList.toggle("err",!!err)}
+function drawDots(){[...$("pinDots").children].forEach((d,i)=>d.classList.toggle("on",i<entry.length))}
+function lock(mode){
+  lockMode=mode||(pinRec?"enter":"create");entry="";drawDots();
+  document.querySelectorAll(".overlay").forEach(o=>o.hidden=true);
+  document.body.classList.add("locked");wrapEl.inert=true;$("lockScreen").hidden=false;
+  $("lockCancel").style.visibility=(lockMode==="change"||lockMode==="clear"||(!REQUIRE_PIN&&lockMode==="create"))?"visible":"hidden";$("forgotBtn").hidden=lockMode!=="enter";
+  if(lockMode==="enter")setLockText("Enter your PIN","");
+  else if(lockMode==="change")setLockText("Enter your current PIN","");
+  else if(lockMode==="clear")setLockText("Clear all history?","Enter your PIN to permanently delete every prayed night, look back, resolution and achievement.",true);
+  else setLockText("Create a 4-digit PIN","You’ll enter it each time you open this page.");
+}
+function unlock(){document.body.classList.remove("locked");wrapEl.inert=false;$("lockScreen").hidden=true;entry="";fails=0;$("changePinBtn").textContent=pinRec?"Change PIN":"Set a PIN"}
+function bad(msg){const d=$("pinDots");d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake");entry="";drawDots();$("lockMsg").textContent=msg;$("lockMsg").classList.add("err")}
+function clearAll(){state=blankState();state.updatedAt=Date.now();editing=false;calMonth=null;secState={day:"",d:{}};saveSec();save();render();}
+function submitPin(){
+  if(lockMode==="clear"){
+    if(pinRec&&hashPin(entry,pinRec.salt)===pinRec.hash){clearAll();unlock();toast("History cleared")}
+    else bad("Incorrect PIN. Nothing was deleted.");
+    return;
+  }
+  if(lockMode==="enter"||lockMode==="change"){
+    if(pinRec&&hashPin(entry,pinRec.salt)===pinRec.hash){
+      if(lockMode==="change"){lockMode="create";entry="";drawDots();$("lockCancel").style.visibility="visible";setLockText("Choose a new PIN","")}
+      else unlock();
+    }else{fails++;bad(fails>=3?"Incorrect PIN. Take your time.":"Incorrect PIN")}
+  }else if(lockMode==="create"){firstPin=entry;lockMode="confirm";entry="";drawDots();setLockText("Confirm your PIN","Enter the same 4 digits again.")}
+  else if(lockMode==="confirm"){
+    if(entry===firstPin){const salt=Math.random().toString(36).slice(2,10);pinRec={salt,hash:hashPin(entry,salt)};
+      try{localStorage.setItem(PIN_KEY,JSON.stringify(pinRec))}catch(e){}
+      unlock();toast("PIN saved");}
+    else{lockMode="create";bad("Those didn’t match. Choose a PIN again.");$("lockTitle").textContent="Create a 4-digit PIN"}
+  }
+}
+function press(k){
+  if(k==="del"){entry=entry.slice(0,-1);drawDots();return}
+  if(entry.length>=4)return;entry+=k;drawDots();
+  if(entry.length===4)setTimeout(submitPin,140);
+}
+$("keypad").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)press(b.dataset.k)});
+document.addEventListener("keydown",e=>{if($("lockScreen").hidden)return;
+  if(/^[0-9]$/.test(e.key)){e.preventDefault();press(e.key)}else if(e.key==="Backspace"){e.preventDefault();press("del")}},true);
+$("lockCancel").onclick=()=>unlock();
+$("lockNowBtn").onclick=()=>{if(!pinRec&&!REQUIRE_PIN){toast("Set a PIN first to lock the page");lock("create");return}lock()};
+$("clearHistBtn").onclick=()=>{const empty=!Object.keys(state.days).length&&!Object.keys(state.examen).length&&!Object.keys(state.resolutions).length;
+  if(empty){toast("There’s no history to clear");return}
+  if(pinRec){lock("clear");return}
+  if(REQUIRE_PIN){lock("create");return}
+  confirmBox("Clear all history?","This permanently deletes every prayed night, look back, resolution and achievement on this phone.","Clear history",()=>{clearAll();toast("History cleared")})};
+$("changePinBtn").onclick=()=>lock(pinRec?"change":"create");
+$("forgotBtn").onclick=()=>{
+  const f=$("lockFoot");
+  f.innerHTML=`<span class="meta" style="flex-basis:100%">A forgotten PIN can’t be recovered. You can erase everything on this page and start fresh, then restore a backup if you have one.</span>
+    <button class="link-btn" id="eraseNo">Keep trying</button><button class="link-btn" id="eraseYes" style="color:var(--dawn)">Erase and start over</button>`;
+  f.style.flexWrap="wrap";
+  $("eraseNo").onclick=resetFoot;
+  $("eraseYes").onclick=()=>{try{localStorage.removeItem(PIN_KEY);localStorage.removeItem(LS_KEY);localStorage.removeItem(LS_KEY+"-sec")}catch(e){}
+    pinRec=null;clearAll();resetFoot();lock("create");};
+};
+function resetFoot(){const f=$("lockFoot");f.innerHTML=`<button class="link-btn" id="forgotBtn">Forgot PIN?</button>`;f.style.flexWrap="";bindForgot()}
+const forgotHandler=$("forgotBtn").onclick;
+function bindForgot(){$("forgotBtn").onclick=forgotHandler;$("forgotBtn").hidden=lockMode!=="enter"}
+// lock again after 2 minutes in the background; redraw when a new day has begun
+let hiddenAt=0,shownDay=todayK();
+document.addEventListener("visibilitychange",()=>{if(document.hidden){hiddenAt=Date.now();return}
+  if(shownDay!==todayK()){shownDay=todayK();calMonth=null;render()}
+  if(hiddenAt&&Date.now()-hiddenAt>120000&&$("lockScreen").hidden&&pinRec)lock();});
+setInterval(()=>{if(shownDay!==todayK()){shownDay=todayK();calMonth=null;render()}},60000);
+$("appVersion").textContent="v"+APP_VERSION;
+evalBadges(false);
+render();
+if(pinRec||REQUIRE_PIN)lock();else unlock();
+$("noJsNote").hidden=true;
+/* ---------- installable app support ---------- */
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
+  window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+</script>
+</body>
+</html>
