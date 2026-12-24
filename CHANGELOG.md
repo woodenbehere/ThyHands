@@ -5,7 +5,8 @@ Newest first. Each version matches the footer and the cache name in sw.js.
 ## v8 — 2026-12-24
 
 - **The code is laid out in small files** under `src/`, one per feature, with a build, a code map, a linter, a smoke test and a GitHub check. The app itself is unchanged: the built script and stylesheet are identical to v7 apart from the version number.
-- The service worker leaves `compendium/` alone, ready for the Code Compendium.
+- The **Code Compendium** (`compendium/`): every line explained, in 8 parts and 18 chapters, with 14 live examples you can edit and run, screenshots of sample history beside the code, search, and a list of 18 problems found (listed, not fixed). It installs as its own app, with a CC seal on the moon and cross.
+- The service worker leaves the compendium to its own service worker.
 
 ## v7 — 2026-12-14
 

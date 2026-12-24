@@ -1,0 +1,179 @@
+{
+ "parts": [
+  {
+   "id": "start",
+   "title": "Start here",
+   "icon": "📖",
+   "blurb": "What the app does, how the code is laid out, how it's built, and how to read this book.",
+   "items": [
+    {
+     "chapter": "welcome"
+    },
+    {
+     "chapter": "the-app"
+    },
+    {
+     "chapter": "code-layout"
+    },
+    {
+     "chapter": "build-and-tools"
+    },
+    {
+     "chapter": "javascript-primer"
+    },
+    {
+     "folder": "project"
+    }
+   ]
+  },
+  {
+   "id": "foundations",
+   "title": "Foundations",
+   "icon": "🧱",
+   "blurb": "The saved data, a night that runs from 4 AM to 4 AM, and how the home screen is drawn.",
+   "items": [
+    {
+     "chapter": "saved-data"
+    },
+    {
+     "chapter": "nights-and-streaks"
+    },
+    {
+     "chapter": "drawing-the-screen"
+    },
+    {
+     "folder": "core"
+    }
+   ]
+  },
+  {
+   "id": "prayer",
+   "title": "The night prayer",
+   "icon": "🌙",
+   "blurb": "Sixteen prayers in four sections: the words, tonight's passage, the prayer box, swiping, the controller, and finishing.",
+   "items": [
+    {
+     "chapter": "the-night-prayer"
+    },
+    {
+     "chapter": "the-words"
+    },
+    {
+     "chapter": "moving-through"
+    },
+    {
+     "folder": "data"
+    },
+    {
+     "folder": "prayers"
+    }
+   ]
+  },
+  {
+   "id": "reflection",
+   "title": "The reflection on the day",
+   "icon": "🕯️",
+   "blurb": "The look back (examen), Tomorrow I will…, whether last night's was kept, and the link with On My Knees.",
+   "items": [
+    {
+     "chapter": "the-reflection"
+    },
+    {
+     "chapter": "tomorrow-i-will"
+    },
+    {
+     "folder": "reflection"
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "title": "The home screen",
+   "icon": "🌌",
+   "blurb": "The night scene, tonight's card, the numbers, the calendar and recent nights.",
+   "items": [
+    {
+     "chapter": "the-night-scene"
+    },
+    {
+     "folder": "home"
+    }
+   ]
+  },
+  {
+   "id": "achievements",
+   "title": "The achievements",
+   "icon": "🏅",
+   "blurb": "The 25 medals: how each date is worked out from the history, and how the medals are drawn.",
+   "items": [
+    {
+     "chapter": "achievements"
+    },
+    {
+     "chapter": "the-medals"
+    },
+    {
+     "folder": "achievements"
+    }
+   ]
+  },
+  {
+   "id": "around",
+   "title": "Around the app",
+   "icon": "🔒",
+   "blurb": "Pop-ups, the theme, the PIN lock, backups, installing and working offline.",
+   "items": [
+    {
+     "chapter": "pin-backup-offline"
+    },
+    {
+     "folder": "ui"
+    },
+    {
+     "folder": "app"
+    }
+   ]
+  },
+  {
+   "id": "look",
+   "title": "The look",
+   "icon": "🎨",
+   "blurb": "Evening indigo, vesper plum, moonlight and gold; light and dark; and every stylesheet.",
+   "items": [
+    {
+     "chapter": "styles-and-themes"
+    },
+    {
+     "folder": "css"
+    }
+   ]
+  }
+ ],
+ "appendix": [
+  {
+   "route": "examples",
+   "title": "Live examples",
+   "icon": "🧪"
+  },
+  {
+   "route": "issues",
+   "title": "Optimizations & corrections",
+   "icon": "🛠️"
+  },
+  {
+   "route": "index",
+   "title": "Index of every function",
+   "icon": "🔤"
+  },
+  {
+   "route": "gallery",
+   "title": "Screenshot gallery",
+   "icon": "🖼️"
+  },
+  {
+   "route": "status",
+   "title": "What's explained so far",
+   "icon": "✅"
+  }
+ ]
+}

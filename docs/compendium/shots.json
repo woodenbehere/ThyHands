@@ -1,0 +1,280 @@
+{
+ "390-dark-0-pin": {
+  "caption": "The PIN screen on a first visit: create a 4-digit PIN (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-1-home": {
+  "caption": "Home on a first visit: the moon waits below the hill (iPhone, dark)",
+  "files": [
+   "0010-colours"
+  ]
+ },
+ "390-dark-10-look-back-dialog": {
+  "caption": "The look back dialog for a past night, with sample text (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-11-gold": {
+  "caption": "The prayers of a night already counted: all gold (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-1a-tonight": {
+  "caption": "Tonight's card before praying (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-2-praying": {
+  "caption": "The third prayer: tonight's Scripture, in the first section (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-3-thanks": {
+  "caption": "Give Thanks: up to three gifts, saved as they're typed (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-4-look-back": {
+  "caption": "Look Back on the Day: where I saw God, where I fell short (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-5-tomorrow": {
+  "caption": "Tomorrow I Will…: choosing one of the suggestions (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-6-all-said": {
+  "caption": "All sixteen prayers said, and the button that counts the night (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-7-achievement": {
+  "caption": "First Night: an achievement's card (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-8-history": {
+  "caption": "Home with seven weeks of sample history (iPhone, dark)",
+  "files": [
+   "0010-colours"
+  ]
+ },
+ "390-dark-8a-stats": {
+  "caption": "Your Nights, with sample history (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-8b-calendar": {
+  "caption": "The calendar, with sample history (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-8c-recent": {
+  "caption": "Recent Nights, with sample history (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-8d-medals": {
+  "caption": "The achievements, 13 of 25 earned in the sample history (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-9-calendar-day": {
+  "caption": "One night of the calendar, with sample text (iPhone, dark)",
+  "files": []
+ },
+ "390-light-0-pin": {
+  "caption": "The PIN screen on a first visit: create a 4-digit PIN (iPhone, light)",
+  "files": [
+   "app/0920",
+   "0140-pin-lock",
+   "src/index.template"
+  ]
+ },
+ "390-light-1-home": {
+  "caption": "Home on a first visit: the moon waits below the hill (iPhone, light)",
+  "files": [
+   "src/index.template",
+   "reflection/0330",
+   "core/0550"
+  ]
+ },
+ "390-light-10-look-back-dialog": {
+  "caption": "The look back dialog for a past night, with sample text (iPhone, light)",
+  "files": [
+   "reflection/0420",
+   "0090-overlays"
+  ]
+ },
+ "390-light-11-gold": {
+  "caption": "The prayers of a night already counted: all gold (iPhone, light)",
+  "files": [
+   "prayers/0670",
+   "prayers/0680",
+   "0310-four"
+  ]
+ },
+ "390-light-1a-tonight": {
+  "caption": "Tonight's card before praying (iPhone, light)",
+  "files": [
+   "home/0310",
+   "home/0320",
+   "0220-night",
+   "0040-today"
+  ]
+ },
+ "390-light-2-praying": {
+  "caption": "The third prayer: tonight's Scripture, in the first section (iPhone, light)",
+  "files": [
+   "prayers/0610",
+   "prayers/0640",
+   "prayers/0710",
+   "0290-prayer",
+   "0300-prayer",
+   "0260-night"
+  ]
+ },
+ "390-light-3-thanks": {
+  "caption": "Give Thanks: up to three gifts, saved as they're typed (iPhone, light)",
+  "files": [
+   "prayers/0630",
+   "prayers/0660",
+   "reflection/0420",
+   "0240-resol"
+  ]
+ },
+ "390-light-4-look-back": {
+  "caption": "Look Back on the Day: where I saw God, where I fell short (iPhone, light)",
+  "files": [
+   "prayers/0630",
+   "0240-resol"
+  ]
+ },
+ "390-light-5-tomorrow": {
+  "caption": "Tomorrow I Will…: choosing one of the suggestions (iPhone, light)",
+  "files": [
+   "data/0020",
+   "reflection/0340",
+   "0160-journal"
+  ]
+ },
+ "390-light-6-all-said": {
+  "caption": "All sixteen prayers said, and the button that counts the night (iPhone, light)",
+  "files": [
+   "prayers/0670",
+   "0210-finished",
+   "0110-dialogs"
+  ]
+ },
+ "390-light-7-achievement": {
+  "caption": "First Night: an achievement's card (iPhone, light)",
+  "files": [
+   "achievements/0540",
+   "0070-achievements"
+  ]
+ },
+ "390-light-8-history": {
+  "caption": "Home with seven weeks of sample history (iPhone, light)",
+  "files": [
+   "core/0550",
+   "0010-colours"
+  ]
+ },
+ "390-light-8a-stats": {
+  "caption": "Your Nights, with sample history (iPhone, light)",
+  "files": [
+   "home/0360",
+   "0050-stats"
+  ]
+ },
+ "390-light-8b-calendar": {
+  "caption": "The calendar, with sample history (iPhone, light)",
+  "files": [
+   "home/0370",
+   "0060-calendar",
+   "0230-calendar"
+  ]
+ },
+ "390-light-8c-recent": {
+  "caption": "Recent Nights, with sample history (iPhone, light)",
+  "files": [
+   "home/0390",
+   "0250-recent"
+  ]
+ },
+ "390-light-8d-medals": {
+  "caption": "The achievements, 13 of 25 earned in the sample history (iPhone, light)",
+  "files": [
+   "achievements/0500",
+   "achievements/0530",
+   "achievements/0540",
+   "0070-achievements",
+   "0270-medal"
+  ]
+ },
+ "390-light-9-calendar-day": {
+  "caption": "One night of the calendar, with sample text (iPhone, light)",
+  "files": [
+   "home/0380",
+   "0180-look"
+  ]
+ },
+ "884-light-0-pin": {
+  "caption": "The PIN screen on a first visit: create a 4-digit PIN (unfolded, light)",
+  "files": []
+ },
+ "884-light-1-home": {
+  "caption": "Home on a first visit: the moon waits below the hill (unfolded, light)",
+  "files": []
+ },
+ "884-light-10-look-back-dialog": {
+  "caption": "The look back dialog for a past night, with sample text (unfolded, light)",
+  "files": []
+ },
+ "884-light-11-gold": {
+  "caption": "The prayers of a night already counted: all gold (unfolded, light)",
+  "files": []
+ },
+ "884-light-1a-tonight": {
+  "caption": "Tonight's card before praying (unfolded, light)",
+  "files": []
+ },
+ "884-light-2-praying": {
+  "caption": "The third prayer: tonight's Scripture, in the first section (unfolded, light)",
+  "files": []
+ },
+ "884-light-3-thanks": {
+  "caption": "Give Thanks: up to three gifts, saved as they're typed (unfolded, light)",
+  "files": []
+ },
+ "884-light-4-look-back": {
+  "caption": "Look Back on the Day: where I saw God, where I fell short (unfolded, light)",
+  "files": []
+ },
+ "884-light-5-tomorrow": {
+  "caption": "Tomorrow I Will…: choosing one of the suggestions (unfolded, light)",
+  "files": []
+ },
+ "884-light-6-all-said": {
+  "caption": "All sixteen prayers said, and the button that counts the night (unfolded, light)",
+  "files": []
+ },
+ "884-light-7-achievement": {
+  "caption": "First Night: an achievement's card (unfolded, light)",
+  "files": []
+ },
+ "884-light-8-history": {
+  "caption": "Home with seven weeks of sample history (unfolded, light)",
+  "files": [
+   "0010-colours"
+  ]
+ },
+ "884-light-8a-stats": {
+  "caption": "Your Nights, with sample history (unfolded, light)",
+  "files": []
+ },
+ "884-light-8b-calendar": {
+  "caption": "The calendar, with sample history (unfolded, light)",
+  "files": []
+ },
+ "884-light-8c-recent": {
+  "caption": "Recent Nights, with sample history (unfolded, light)",
+  "files": []
+ },
+ "884-light-8d-medals": {
+  "caption": "The achievements, 13 of 25 earned in the sample history (unfolded, light)",
+  "files": []
+ },
+ "884-light-9-calendar-day": {
+  "caption": "One night of the calendar, with sample text (unfolded, light)",
+  "files": []
+ }
+}

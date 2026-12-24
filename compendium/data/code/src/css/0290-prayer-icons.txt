@@ -1,0 +1,91 @@
+/* The prayer icons */
+/* icon row + swipeable prayer box (like On My Knees and Rose Garden of Mary): 16 icons in two rows of 8 */
+.pr-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 3px;
+  justify-content: space-between;
+  margin: 10px 0 10px;
+}
+.pr-ic {
+  flex: 0 0 calc((100% - 21px) / 8);
+  min-width: 0;
+  aspect-ratio: 1;
+  padding: 2px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+}
+.pr-ic svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 46px;
+  max-height: 46px;
+  margin: auto;
+  overflow: visible;
+}
+.pr-ic .hp-o,
+.pr-ic .hp-i {
+  fill: transparent;
+  stroke: var(--bud-edge);
+  stroke-width: 1.6;
+  transition:
+    fill 0.35s,
+    stroke 0.35s;
+}
+.pr-ic .hp-c {
+  fill: none;
+  stroke: var(--bud-edge);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.pr-ic.cur {
+  background: var(--deep-soft);
+}
+.pr-ic.cur .hp-o,
+.pr-ic.cur .hp-i,
+.pr-ic.cur .hp-c {
+  stroke: var(--deep);
+}
+.pr-ic.on .hp-o {
+  fill: var(--dawn);
+  stroke: var(--dawn-deep);
+}
+.pr-ic.on .hp-i {
+  fill: var(--dawn-light);
+  stroke: var(--dawn-deep);
+}
+.pr-ic.on .hp-c {
+  stroke: var(--dawn-deep);
+}
+.pr-ic.gold .hp-o {
+  fill: var(--gold);
+  stroke: var(--dawn-light);
+  stroke-width: 3;
+}
+.pr-ic.gold .hp-i {
+  fill: #e8cc84;
+  stroke: var(--dawn-light);
+  stroke-width: 2.6;
+}
+.pr-ic.gold .hp-c {
+  stroke: var(--dawn-light);
+}
+.pr-ic.on svg {
+  filter: drop-shadow(0 0 3px var(--glow));
+}
+.pr-ic.pop svg {
+  animation: prpop 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.3);
+}
+@keyframes prpop {
+  0% {
+    transform: scale(0.7);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

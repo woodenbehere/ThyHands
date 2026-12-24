@@ -111,6 +111,10 @@ for (const width of [344, 390, 884])
     });
     await pg.waitForTimeout(hasPin ? 3400 : 300); // let any 'PIN saved' message fade
     await shot('1-home', true);
+    /* close-ups of single cards */
+    const card = (sel, name) =>
+      pg.locator(sel).screenshot({ path: path.join(OUT, `${tag}-${name}.png`), animations: 'disabled' });
+    await card('#todayCard', '1a-tonight');
 
     const text = () => pg.evaluate(() => $('prayBody').innerText);
     const count = () => pg.evaluate(() => stepCount(prayCtx.k));
@@ -270,6 +274,10 @@ for (const width of [344, 390, 884])
       const cur = await pg.evaluate(() => streaks().cur);
       if (cur !== 19) throw new Error(`19 nights in a row in the sample history, the app counts ${cur}`);
       await shot('8-history', true);
+      await card('#statsCard', '8a-stats');
+      await card('#calCard', '8b-calendar');
+      await card('#pastCard', '8c-recent');
+      await card('#badgeCard', '8d-medals');
     });
     await step('a day of the calendar', async () => {
       await pg.evaluate(() => openCalDay(addDays(todayK(), -7)));

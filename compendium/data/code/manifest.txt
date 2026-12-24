@@ -1,0 +1,16 @@
+{
+  "name": "Into Thy Hands",
+  "short_name": "Into Thy Hands",
+  "description": "Night prayers and a look back on my day: the Sign of the Cross, a nightly verse from the Douay-Rheims or World English Bible, thanksgiving, an examen, the Church's Night Prayer, with streaks, a calendar and achievements.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f1ec",
+  "theme_color": "#2f2c63",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
