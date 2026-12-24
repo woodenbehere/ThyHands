@@ -1,0 +1,71 @@
+/* The header */
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--deep);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.eyebrow {
+  font-family: var(--f-ui);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dawn);
+  font-weight: 500;
+}
+h1 {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(30px, 8vw, 42px);
+  line-height: 1.05;
+  margin: 4px 0 0;
+  text-wrap: balance;
+  color: var(--deep);
+}
+.theme-btn {
+  flex: none;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-family: var(--f-ui);
+  font-size: 13px;
+  padding: 0 14px;
+  color: var(--muted);
+}
+.install-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--paper);
+  background: var(--deep);
+  border-color: var(--deep);
+  font-weight: 500;
+  padding: 0 14px;
+}
+.lock-btn {
+  padding: 0;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--deep);
+}
+.head-btns {
+  display: flex;
+  gap: 8px;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}

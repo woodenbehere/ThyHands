@@ -1,0 +1,10 @@
+{
+  "data": "the words: the night prayers, suggested resolutions, and 31 Scripture passages in two Bibles",
+  "core": "setup, saved data, dates (a night runs 4 AM to 4 AM), streaks, and render() which redraws the home screen",
+  "reflection": "the look back on the day (thanks, where I saw God, where I fell short) and Tomorrow I will…",
+  "home": "the home screen: the night scene, tonight's card, notes, stats, calendar, recent nights",
+  "achievements": "the 25 achievements: the list, the dates they were earned, and their medals",
+  "prayers": "the night prayers sheet: 16 prayers in four sections, the prayer box, swipe, keys and controller",
+  "ui": "shared pieces: confirm box, pop-ups, short messages, falling starlight, theme",
+  "app": "backup, install button, PIN lock, start-up, offline support"
+}

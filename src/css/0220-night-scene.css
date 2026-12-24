@@ -1,0 +1,86 @@
+/* The night scene and tonight's status */
+/* ---------- Into Thy Hands ---------- */
+.night-box {
+  position: relative;
+  margin: -4px -6px 0;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.night {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 40vh;
+}
+.night .moon {
+  transition: transform 1.6s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+.night .dark {
+  transition: opacity 1.4s;
+}
+.night .stars circle {
+  transition: opacity 1.4s;
+}
+.night.risen .stars circle:nth-child(3n) {
+  animation: twinkle 4s ease-in-out infinite;
+}
+.night.risen .stars circle:nth-child(3n + 1) {
+  animation: twinkle 5.5s ease-in-out infinite 1s;
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.night-cap {
+  text-align: center;
+  font-family: var(--f-ui);
+  font-size: 13px;
+  color: var(--muted);
+  margin: -2px 0 0;
+  min-height: 20px;
+}
+.today-set {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--deep);
+}
+.today-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--f-ui);
+  font-size: 15px;
+  font-weight: 500;
+  min-height: 30px;
+}
+.today-status svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.today-status.done {
+  color: var(--gold-text);
+}
+.medal text,
+.cal-d,
+.badge-big text,
+.stat b {
+  font-variant-numeric: lining-nums;
+}
+@media (max-width: 380px) {
+  header {
+    flex-wrap: wrap;
+  }
+  header h1 {
+    white-space: nowrap;
+    font-size: 30px;
+  }
+}

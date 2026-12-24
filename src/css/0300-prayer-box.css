@@ -1,0 +1,85 @@
+/* The prayer box */
+.next-prayer {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--deep-soft);
+  border-radius: 12px;
+  padding: 10px 14px 12px;
+  margin: 0 0 14px;
+}
+.next-prayer :is(input, textarea) {
+  user-select: text;
+  -webkit-user-select: text;
+}
+.next-prayer.all-done {
+  background: var(--gold-soft);
+}
+.next-prayer .np-label {
+  display: block;
+  font-family: var(--f-ui);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--deep);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.next-prayer.all-done .np-label {
+  color: var(--gold-text);
+}
+.next-prayer .np-hint {
+  float: right;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--muted);
+}
+.next-prayer .np-of {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--muted);
+}
+.next-prayer .np-sub {
+  font-family: var(--f-ui);
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+#prayBody .next-prayer .np-sub {
+  font-size: calc(13px * var(--ps));
+}
+.next-prayer .prayer {
+  padding: 0;
+  max-width: none;
+}
+.next-prayer .prayer p:last-child {
+  margin-bottom: 0;
+}
+.np-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+.np-nav button {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 18px;
+  min-height: 40px;
+  padding: 0 14px;
+  font-family: var(--f-ui);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--deep);
+}
+.np-nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.np-nav .np-amen {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: var(--paper);
+}

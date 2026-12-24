@@ -1,0 +1,17 @@
+/* The four sections */
+/* the four sections of the night prayers, each with its own icon row (v3) */
+#prayBody > details.pr-sec > .sec-body {
+  padding: 0 0 4px;
+}
+.pr-sec .pr-row {
+  justify-content: flex-start;
+  gap: 6px 6px;
+  margin: 4px 0 10px;
+}
+.pr-sec .pr-ic {
+  flex: 0 0 calc((100% - 24px) / 5);
+}
+.pr-sec .pr-ic svg {
+  max-width: 52px;
+  max-height: 52px;
+}

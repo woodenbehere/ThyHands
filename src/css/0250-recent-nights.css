@@ -1,0 +1,41 @@
+/* Recent nights */
+.night-list li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+  padding: 10px 2px;
+}
+.night-list li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.night-list .rd {
+  flex: none;
+  font-family: var(--f-ui);
+  font-size: 12.5px;
+  color: var(--muted);
+  width: 62px;
+}
+.night-list .rt {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  flex: 1;
+  min-width: 0;
+}
+.night-list .rt small {
+  display: block;
+  font-family: var(--f-ui);
+  font-style: normal;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.night-list .rk {
+  margin-left: auto;
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
